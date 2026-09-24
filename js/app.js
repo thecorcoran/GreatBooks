@@ -262,6 +262,14 @@ function matchesQuery(book, query) {
         ? book.socraticQuestions.some(q => q.toLowerCase().includes(query))
         : false;
 
+    const inModernRec = book.modernRecommendation
+        ? (
+            (book.modernRecommendation.recommendedText && book.modernRecommendation.recommendedText.toLowerCase().includes(query)) ||
+            (book.modernRecommendation.recommendedAudio && book.modernRecommendation.recommendedAudio.toLowerCase().includes(query)) ||
+            (book.modernRecommendation.rationale && book.modernRecommendation.rationale.toLowerCase().includes(query))
+          )
+        : false;
+
     return (
         book.title.toLowerCase().includes(query) ||
         book.author.toLowerCase().includes(query) ||
@@ -271,6 +279,7 @@ function matchesQuery(book, query) {
         (book.citationRef && book.citationRef.toLowerCase().includes(query)) ||
         (book.translationNotes && book.translationNotes.toLowerCase().includes(query)) ||
         inQuestions ||
+        inModernRec ||
         (book.audio && book.audio.readerType && book.audio.readerType.toLowerCase().includes(query))
     );
 }
@@ -356,6 +365,30 @@ function createBookCard(book) {
     const bookTitleEscaped = escapeHTML(book.title);
     const bookAuthorEscaped = escapeHTML(book.author);
 
+    const isAudioVerified = book.audio && book.audio.status === "verified";
+    const isAudioPending = book.audio && book.audio.status === "to_be_found";
+
+    const parityBadgeHtml = isAudioVerified
+        ? `<span class="badge-parity-verified" title="Exact 1:1 public domain text and audio translation match">✅ Verified Translation Parity</span>`
+        : `<span class="badge-parity-pending" title="Public domain audio recording with identical translation is currently being located">⏳ Audio: To be found</span>`;
+
+    const modernRecHtml = book.modernRecommendation
+        ? `<div class="modern-rec-box">
+             <div class="modern-rec-header"><span>✨ Modern Translation Recommendation</span></div>
+             <div class="modern-rec-content">
+               <div class="modern-rec-row">
+                 <span class="modern-rec-label">📖 Text:</span>
+                 <span class="modern-rec-value">${escapeHTML(book.modernRecommendation.recommendedText || "")}</span>
+               </div>
+               <div class="modern-rec-row">
+                 <span class="modern-rec-label">🎧 Audio:</span>
+                 <span class="modern-rec-value">${escapeHTML(book.modernRecommendation.recommendedAudio || "")}</span>
+               </div>
+               ${book.modernRecommendation.rationale ? `<p class="modern-rec-rationale">${escapeHTML(book.modernRecommendation.rationale)}</p>` : ""}
+             </div>
+           </div>`
+        : "";
+
     const socraticQuestionsHtml = (book.socraticQuestions && book.socraticQuestions.length > 0)
         ? `<div class="socratic-questions-block">
              <h4 class="socratic-subhead">🏛️ Socratic Seminar Prompts</h4>
@@ -381,6 +414,9 @@ function createBookCard(book) {
 
     const hasGuide = book.citationRef || (book.socraticQuestions && book.socraticQuestions.length > 0) || book.translationNotes;
 
+    const hasYoutube = book.audio && book.audio.youtubeUrl && !isAudioPending;
+    const hasArchive = book.audio && book.audio.archiveUrl && !isAudioPending;
+
     card.innerHTML = `
         <div>
             <!-- Header Row: Week, Semester, Scope -->
@@ -390,9 +426,12 @@ function createBookCard(book) {
                     <span class="card-dot" aria-hidden="true">•</span>
                     <span class="card-semester">${escapeHTML(book.semester)}</span>
                 </div>
-                <span class="scope-badge ${scopeClass}">
-                    ${escapeHTML(book.scope || "Curriculum Reading")}
-                </span>
+                <div class="card-meta-group">
+                    ${parityBadgeHtml}
+                    <span class="scope-badge ${scopeClass}">
+                        ${escapeHTML(book.scope || "Curriculum Reading")}
+                    </span>
+                </div>
             </div>
 
             <!-- Author & Title -->
@@ -406,13 +445,13 @@ function createBookCard(book) {
                 ${book.translator ? `
                 <div class="spec-row">
                     <span class="spec-label" aria-hidden="true">✍️</span>
-                    <span class="spec-label">Translator:</span>
+                    <span class="spec-label">PD Translator:</span>
                     <span class="spec-value">${escapeHTML(book.translator)}</span>
                 </div>` : ""}
                 ${book.audio && book.audio.readerType ? `
                 <div class="spec-row">
                     <span class="spec-label" aria-hidden="true">🎙️</span>
-                    <span class="spec-label">Recording:</span>
+                    <span class="spec-label">PD Recording:</span>
                     <span class="spec-value">${escapeHTML(book.audio.readerType)}</span>
                 </div>` : ""}
             </div>
@@ -420,6 +459,10 @@ function createBookCard(book) {
             <!-- Description -->
             <p class="card-desc">${escapeHTML(book.desc)}</p>
 
+            <!-- Modern Translation Recommendation Callout -->
+            ${modernRecHtml}
+
+            <!-- Socratic Seminar Guide Accordion -->
             ${hasGuide ? `
             <details class="socratic-guide">
                 <summary class="socratic-summary">
@@ -435,18 +478,22 @@ function createBookCard(book) {
 
         <!-- Action Links: Direct YouTube Play, Direct Archive.org Stream/Download, Gutenberg Text -->
         <div class="card-actions">
-            ${book.audio && book.audio.youtubeUrl ? `
+            ${hasYoutube ? `
                 <a href="${escapeHTML(book.audio.youtubeUrl)}" target="_blank" rel="noopener noreferrer" 
                    class="action-link action-link-yt"
                    aria-label="Listen to ${bookTitleEscaped} by ${bookAuthorEscaped} on YouTube (opens in new tab)">
                     <span aria-hidden="true">▶️</span> Play on YouTube
                 </a>` : ""}
-            ${book.audio && book.audio.archiveUrl ? `
+            ${hasArchive ? `
                 <a href="${escapeHTML(book.audio.archiveUrl)}" target="_blank" rel="noopener noreferrer" 
                    class="action-link action-link-archive"
                    aria-label="Stream and download audio for ${bookTitleEscaped} on Internet Archive (opens in new tab)">
                     <span aria-hidden="true">🎧</span> Archive.org Stream & MP3
                 </a>` : ""}
+            ${isAudioPending ? `
+                <span class="action-link action-link-pending" title="Verified public domain recording matching translation is being researched">
+                    <span aria-hidden="true">⏳</span> Audio: To be found
+                </span>` : ""}
             ${book.textUrl ? `
                 <a href="${escapeHTML(book.textUrl)}" target="_blank" rel="noopener noreferrer" 
                    class="action-link action-link-text"

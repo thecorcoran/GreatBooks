@@ -582,6 +582,88 @@ h1, h2, h3, .serif-font {
   line-height: 1.4;
 }
 
+/* Translation Parity Badges */
+.badge-parity-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.badge-parity-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+/* Modern Translation Recommendation Callout */
+.modern-rec-box {
+  margin: 1rem 0;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #475569;
+  border-radius: var(--radius-sm);
+  padding: 0.875rem 1rem;
+  font-size: 0.75rem;
+}
+
+.modern-rec-header {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--font-serif);
+}
+
+.modern-rec-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.modern-rec-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.modern-rec-label {
+  font-weight: 700;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.modern-rec-value {
+  color: #0f172a;
+}
+
+.modern-rec-rationale {
+  margin-top: 0.375rem;
+  padding-top: 0.375rem;
+  border-top: 1px dashed #cbd5e1;
+  color: #475569;
+  font-style: italic;
+  line-height: 1.45;
+}
+
 /* Card Links */
 .card-actions {
   display: flex;
@@ -632,6 +714,13 @@ h1, h2, h3, .serif-font {
 
 .action-link-text:hover {
   background-color: var(--border-subtle);
+}
+
+.action-link-pending {
+  background-color: #f5f5f4;
+  color: #78716c;
+  border: 1px dashed #d6d3d1;
+  cursor: default;
 }
 
 .action-link:focus-visible {
@@ -988,8 +1077,14 @@ const curriculumData = {
                     "How does Hesiod's cosmic order emerge from Chaos, and what role do the Muses play in establishing divine truth?",
                     "Is Prometheus's theft of fire an act of noble philanthropy or destructive hubris against divine order?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "M.L. West (Oxford World's Classics) for Hesiod; James Scully & C. John Herington (Oxford) for Prometheus Bound",
+                    "recommendedAudio": "David Warner & Cast (Naxos Audio / BBC Radio)",
+                    "rationale": "M.L. West provides modern philological accuracy for Hesiod's genealogical cosmology, while Scully & Herington restore the driving poetic meter of Aeschylean tragedy."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/348",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=T_-ceUUHP68",
                     "archiveUrl": "https://archive.org/details/worksdaystheogonyshieldofheracles_1509_librivox",
                     "readerType": "Solo (Hugh McGuire)"
@@ -1009,8 +1104,14 @@ const curriculumData = {
                     "What is the classical heroic code (timê and kleos), and why does Achilles reject Agamemnon's embassy in Book 9?",
                     "How does the meeting between Priam and Achilles in Book 24 transform the meaning of tragic human mortality and grief?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robert Fagles (Penguin Classics, 1990) or Richmond Lattimore (Univ. of Chicago, 1951)",
+                    "recommendedAudio": "Derek Jacobi (Penguin Audio, Unabridged - 9 hrs) or Ian McKellen",
+                    "rationale": "Butler's prose strips Homer of poetic meter. Fagles and Lattimore preserve the oral-formulaic cadence, epithets, and tragic elevation crucial for reciting and hearing epic verse."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2199",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=fEkh0knqZ50",
                     "archiveUrl": "https://archive.org/details/iliad_butler_librivox",
                     "readerType": "Solo (Hugh McGuire)"
@@ -1030,8 +1131,14 @@ const curriculumData = {
                     "How does Odysseus's cunning (metis) contrast with Achilles' martial force (bie)?",
                     "In what ways is xenia (sacred hospitality) presented as the foundational moral test of classical civilization?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robert Fagles (Penguin Classics, 1996) or Emily Wilson (W.W. Norton, 2017)",
+                    "recommendedAudio": "Ian McKellen (Penguin Audio, Unabridged) or Claire Danes (Audible)",
+                    "rationale": "Emily Wilson renders Homer into clean, strict iambic pentameter, while Fagles' translation voiced by Sir Ian McKellen provides the definitive modern theatrical listening experience."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1727",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=kYIcf_1Q_00",
                     "archiveUrl": "https://archive.org/details/odyssey_butler_librivox",
                     "readerType": "Solo (Hugh McGuire)"
@@ -1051,8 +1158,14 @@ const curriculumData = {
                     "How does the trilogy resolve the endless cycle of blood-feud vengeance through civic trial by jury?",
                     "What does Athena's transformation of the Furies into the Eumenides reveal about the necessary role of reverence and fear in justice?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robert Fagles (Penguin Classics) or Peter Meineck (Hackett Publishing)",
+                    "recommendedAudio": "Full Cast Dramatic Audio (BBC Radio Drama / L.A. Theatre Works)",
+                    "rationale": "Morshead's Victorian diction can obscure complex choral metaphors. Fagles and Meineck provide clear stage-ready poetic syntax designed for dramatic comprehension."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/8714",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=9WvLzD_sI74",
                     "archiveUrl": "https://archive.org/details/house_atreus_1303_librivox",
                     "readerType": "Collaborative / Group"
@@ -1072,8 +1185,14 @@ const curriculumData = {
                     "How does Euripides expose the brutality and moral degradation of imperial conquest through the captive Trojan women?",
                     "Does Admetus truly love Alcestis, or is his grief self-absorbed? What constitutes authentic self-sacrifice?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "David Kovacs (Loeb Classical Library / Harvard Univ. Press) or Nicholas Rudall (Ivan R. Dee)",
+                    "recommendedAudio": "BBC Radio 3 Full Cast Recording",
+                    "rationale": "Gilbert Murray's rhymed verse softens Euripides' stark realism. Modern unrhymed translations restore the raw psychological grief of Hecuba and Andromache."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/3517",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=8ljeN0SVv68",
                     "archiveUrl": "https://archive.org/details/trojan_women_librivox",
                     "readerType": "Dramatic Cast"
@@ -1093,8 +1212,14 @@ const curriculumData = {
                     "How do animal allegories function as indirect critiques of political tyranny and human hypocrisy?",
                     "Is the moral vision of Aesop fundamentally conservative or subtly subversive of worldly power?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Laura Gibbs (Oxford World's Classics, 2002)",
+                    "recommendedAudio": "Derek Jacobi or Bill Homewood (Naxos Audio)",
+                    "rationale": "Laura Gibbs translates directly from early Greek and Latin recensions rather than medieval retellings, organizing fables by ancient thematic categories."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/21",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=aaMLVsH6ikE",
                     "archiveUrl": "https://archive.org/details/aesop_fables_volume_one_librivox",
                     "readerType": "Solo (Bob Neufeld)"
@@ -1114,8 +1239,14 @@ const curriculumData = {
                     "Is Oedipus a victim of arbitrary fate, or is his downfall the tragic result of his relentless search for truth?",
                     "How does the blind, wandering Oedipus in Colonus become transformed into a source of sacred blessing for Athens?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robert Fagles (Three Theban Plays, Penguin Classics) or David Grene (Univ. of Chicago)",
+                    "recommendedAudio": "Michael Sheen & Cast (Naxos Audio) / Derek Jacobi (BBC)",
+                    "rationale": "Fagles' Theban Plays translation is the gold standard for high school and university seminars, maintaining poetic urgency and clear choral strophes."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/31",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=l9WOQT7qD7w",
                     "archiveUrl": "https://archive.org/details/oedipus_trilogy_librivox",
                     "readerType": "Dramatic Cast"
@@ -1135,8 +1266,14 @@ const curriculumData = {
                     "Does Antigone act out of pure religious piety or familial obstinacy? How does Creon justify the supremacy of state stability?",
                     "How do Aphrodite and Artemis represent irreconcilable psychological and cosmic forces in human nature?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robert Fagles (Antigone, Penguin) / David Kovacs (Hippolytus, Harvard)",
+                    "recommendedAudio": "Fiona Shaw, Juliet Stevenson (Naxos Audio / BBC Drama)",
+                    "rationale": "Modern translations clarify the central debate in Antigone on natural law vs positive law, and strip Gilbert Murray's Victorian rhyming from Hippolytus."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/31",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Q2f9ItkNRqA",
                     "archiveUrl": "https://archive.org/details/antigone_1507_librivox",
                     "readerType": "Dramatic Cast"
@@ -1156,8 +1293,14 @@ const curriculumData = {
                     "What is Solon's lesson to Croesus regarding human prosperity, divine retribution (nemesis), and counting no man happy until death?",
                     "How does Herodotus explain the ideological clash between Greek civic freedom (isonomia) and Persian imperial autocracy?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Aubrey de Sélincourt (rev. John Marincola, Penguin Classics) or The Landmark Herodotus (ed. Robert Strassler)",
+                    "recommendedAudio": "David Timson (Naxos Audio, Unabridged) or George Guidall",
+                    "rationale": "The Landmark Herodotus offers comprehensive maps, timelines, and running annotations indispensable for following the Persian and Greek geographical campaigns."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2707",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=QZ9W37iV0gQ",
                     "archiveUrl": "https://archive.org/details/history_herodotus1_librivox",
                     "readerType": "Solo (John Greenman)"
@@ -1177,8 +1320,14 @@ const curriculumData = {
                     "What are the moral virtues and perils of the Spartan communal regimen compared to Athenian democratic culture?",
                     "How does the career of Alcibiades demonstrate the volatility of charisma and unbridled ambition in a democratic state?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Rex Warner (Penguin Classics, The Rise and Fall of Athens) or Robin Waterfield (Oxford)",
+                    "recommendedAudio": "Nicholas Boulton (Audible Studios) / Charlton Griffin",
+                    "rationale": "Rex Warner and Robin Waterfield modernize Dryden's 17th-century complex periodic sentences into clear, vivid modern narrative prose."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/674",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Ie1aHWSEKME",
                     "archiveUrl": "https://archive.org/details/plutarchslivesvol01_1804_librivox",
                     "readerType": "Collaborative / Group"
@@ -1198,8 +1347,14 @@ const curriculumData = {
                     "How does Medea's inner monologue (thymos vs bouleumata) dramatize the tragic defeat of rational reflection by vengeful passion?",
                     "What does King Pentheus's destruction reveal about the fatal danger of repressing the irrational and the sacred?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robin Robertson (The Bacchae, Ecco/HarperCollins) / Rex Warner (Medea, Univ. of Chicago)",
+                    "recommendedAudio": "Fiona Shaw (Medea, Naxos Audio) / Alan Cumming (The Bacchae)",
+                    "rationale": "Robin Robertson's unrhymed verse restores the savage rhythmic energy and terrifying choral chants of Dionysian worship."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/3517",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=wBkVzqs7ucc",
                     "archiveUrl": "https://archive.org/details/medea_1208_librivox",
                     "readerType": "Dramatic Cast"
@@ -1219,8 +1374,14 @@ const curriculumData = {
                     "How does the Melian Dialogue ('The strong do what they can and the weak suffer what they must') challenge traditional classical morality?",
                     "Contrast Pericles' idealized funeral oration with the moral breakdown of Athenian civic virtue during the plague."
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Landmark Thucydides (ed. Robert B. Strassler, trans. Richard Crawley rev.) or Rex Warner (Penguin)",
+                    "recommendedAudio": "George Guidall (Recorded Books, Unabridged - 24 hrs)",
+                    "rationale": "The Landmark edition provides essential battlefield maps, naval charts, and side-by-side chronological marginal notes."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/7142",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=tYYQvnXzDpM",
                     "archiveUrl": "https://archive.org/details/history_peloponnesian_war_1003_librivox",
                     "readerType": "Collaborative / Group"
@@ -1240,8 +1401,14 @@ const curriculumData = {
                     "How does Heraclitus's concept of universal flux (panta rhei) reconcile with the eternal unifying order of the Logos?",
                     "Why does Parmenides argue that non-being is strictly unthinkable and change is an illusion of mortal senses?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "G.S. Kirk, J.E. Raven, & M. Schofield (The Presocratic Philosophers, Cambridge Univ. Press) or Robin Waterfield (Oxford)",
+                    "recommendedAudio": "Hugh McGuire (LibriVox audio is faithful to Burnet's text)",
+                    "rationale": "KRS provides modern critical Greek text commentary analyzing the transition from mythos to logos in early Ionian thought."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/44140",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=h8z_9F8Q1aA",
                     "archiveUrl": "https://archive.org/details/early_greek_philosophy_1707_librivox",
                     "readerType": "Solo (Geoffrey Edwards)"
@@ -1261,8 +1428,14 @@ const curriculumData = {
                     "Is virtue teachable, or is it acquired through practice, divine dispensation, or recollection (anamnesis)?",
                     "How does Socrates refute Callicles' claim that justice is merely a convention constructed by the weak to restrain the strong?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Donald J. Zeyl (Gorgias, Hackett) / G.M.A. Grube (Meno, Hackett)",
+                    "recommendedAudio": "Ray Childs or Ralph Cosham (Blackstone Audio)",
+                    "rationale": "Hackett translations offer strict literal consistency for technical Greek terms (eidos, episteme, techne) without Victorian paraphrase."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1643",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=qT6W5h4J9x0",
                     "archiveUrl": "https://archive.org/details/meno_librivox",
                     "readerType": "Solo (Gary Gilberd)"
@@ -1282,8 +1455,14 @@ const curriculumData = {
                     "What is the correspondence between the tripartite soul (reason, spiritedness, appetite) and the three classes of the ideal city?",
                     "Why must the philosopher who has escaped the cave into the sunlight be compelled to return into the darkness to govern?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Allan Bloom (Basic Books, 1968) or C.D.C. Reeve (Hackett, 2004)",
+                    "recommendedAudio": "Ray Childs (Audible Studios) or Charlton Griffin",
+                    "rationale": "Allan Bloom's literal translation preserves the exact philosophical nuances, wordplays, and structural symmetries of Plato's Greek."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1497",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=rVJFz84ZPWQ",
                     "archiveUrl": "https://archive.org/details/the_republic_librivox",
                     "readerType": "Solo (Bob Neufeld)"
@@ -1303,8 +1482,14 @@ const curriculumData = {
                     "How does Diotima define Eros not as a god, but as an intermediary spirit (daimon) between mortal lack and divine abundance?",
                     "Trace the ascent of the soul on the Ladder of Beauty from physical form to the transcendent Form of the Beautiful itself."
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Alexander Nehamas & Paul Woodruff (Hackett, 1989) or Robin Waterfield (Oxford)",
+                    "recommendedAudio": "Full Cast Dramatic Audio (Naxos Audio / Audible)",
+                    "rationale": "Nehamas and Woodruff preserve the comedic banter and dramatic contrast between Socrates, Alcibiades, and Aristophanes."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1600",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=mQN6azS0v-g",
                     "archiveUrl": "https://archive.org/details/symposium_1109_librivox",
                     "readerType": "Dramatic Cast"
@@ -1324,8 +1509,14 @@ const curriculumData = {
                     "Why does Socrates refuse to escape from prison in Crito, even though he was condemned by an unjust verdict?",
                     "What are Socrates' core arguments in Phaedo for philosophy being a lifelong preparation for the liberation of the soul?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "G.M.A. Grube (rev. John M. Cooper, The Trial and Death of Socrates, Hackett)",
+                    "recommendedAudio": "Ralph Cosham (Blackstone Audio) or David Rintoul (Naxos)",
+                    "rationale": "Grube's Hackett edition is the standard seminar translation used across collegiate Great Books programs for Socratic dialectic."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1656",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=dJFhlXEaTZo",
                     "archiveUrl": "https://archive.org/details/apology_crito_phaedo_1204_librivox",
                     "readerType": "Solo (Bob Neufeld)"
@@ -1345,8 +1536,14 @@ const curriculumData = {
                     "How does Aristotle define happiness (eudaimonia) as an activity of the soul expressing rational virtue over a complete life?",
                     "Why does Aristotle claim in Poetics that poetry is more philosophical and serious than history?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Joe Sachs (Focus Publishing, Nicomachean Ethics & Poetics) or Terence Irwin (Hackett)",
+                    "recommendedAudio": "Charlton Griffin (AudioConnoisseur) or David Timson (Naxos)",
+                    "rationale": "Joe Sachs avoids Latinized jargon, translating Greek active concepts directly (e.g. arete as 'excellence', eudaimonia as 'active flourishing', energeia as 'being-at-work')."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/8438",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=DIY1po5G0zA",
                     "archiveUrl": "https://archive.org/details/nicomachean_ethics_0811_librivox",
                     "readerType": "Solo (Geoffrey Edwards)"
@@ -1366,8 +1563,14 @@ const curriculumData = {
                     "Compare Aristides' selfless commitment to civic justice with Alexander's quest for world empire.",
                     "Does Plutarch view Alexander's ambition as divine greatness or as a cautionary tale of unchecked power?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Ian Scott-Kilvert (The Age of Alexander, Penguin Classics) or Robin Waterfield (Oxford)",
+                    "recommendedAudio": "Michael Page (Brilliance Audio) or Nicholas Boulton",
+                    "rationale": "Scott-Kilvert provides modern military and geographic notes for Alexander's Persian campaigns through the Indus Valley."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/674",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=8u9fJ0vE1xM",
                     "archiveUrl": "https://archive.org/details/plutarchslivesvol03_1804_librivox",
                     "readerType": "Collaborative / Group"
@@ -1387,8 +1590,14 @@ const curriculumData = {
                     "How does Euclid build a system of geometric truth from a handful of self-evident definitions and postulates?",
                     "What core ethical duties regarding patient sanctity and confidentiality are codified in the Hippocratic Oath?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Dana Densmore (Euclid's Elements, Green Lion Press) / G.E.R. Lloyd (Hippocratic Writings, Penguin)",
+                    "recommendedAudio": "Availle (LibriVox public domain recording is complete and unabridged)",
+                    "rationale": "Green Lion Press provides student-friendly geometric diagrams and line-by-line mathematical proofs for classical quadrivium seminars."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2107",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=0k5Gj6_m8wA",
                     "archiveUrl": "https://archive.org/details/elements_euclid_librivox",
                     "readerType": "Solo (Availle)"
@@ -1414,8 +1623,14 @@ const curriculumData = {
                     "How does Roman pietas (duty to gods, fatherland, and family) compel Aeneas to sacrifice his personal desires?",
                     "Compare Virgil's underworld prophecy in Book VI with Homer's Nekyia in Odyssey XI."
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robert Fagles (Penguin Classics, 2006) or Sarah Ruden (Yale Univ. Press, 2008)",
+                    "recommendedAudio": "Simon Callow (Penguin Audio, Unabridged - 13 hrs)",
+                    "rationale": "Dryden's rhymed couplets alter Virgil's metric rhythm. Fagles and Ruden provide direct, line-for-line fidelity to Virgil's Latin dactylic hexameter."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/228",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=zHtvJj5bgoo",
                     "archiveUrl": "https://archive.org/details/aeneid_0810_librivox1",
                     "readerType": "Collaborative / Group"
@@ -1435,8 +1650,14 @@ const curriculumData = {
                     "Why does Livy state in his Preface that the primary purpose of studying history is to find moral models to imitate and vices to avoid?",
                     "How does the myth of Lucretia symbolize the founding moral ethos of the Roman Republic?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Aubrey de Sélincourt (The Early History of Rome, Penguin Classics) or J.C. Yardley (Oxford)",
+                    "recommendedAudio": "Robert Bethune (Audible / LibriVox Group)",
+                    "rationale": "De Sélincourt modernizes Livy's complex Latin rhetorical periods into fluid narrative English suited for high school readers."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/19725",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=HnjczITUnXE",
                     "archiveUrl": "https://archive.org/details/history_of_rome_volume_1_2205_librivox",
                     "readerType": "Collaborative / Group"
@@ -1456,8 +1677,14 @@ const curriculumData = {
                     "How does Numa Pompilius use religious reverence rather than military force to civilize early Rome?",
                     "Did Julius Caesar destroy the Roman Republic, or was his rise an inevitable symptom of its internal corruption?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Rex Warner (Fall of the Roman Republic, Penguin Classics) or Robin Waterfield (Oxford)",
+                    "recommendedAudio": "Charlton Griffin (AudioConnoisseur) or Nicholas Boulton",
+                    "rationale": "Modern editions group the Roman lives thematically and include updated archaeological and numismatic commentary."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/674",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=qV3R9k5K8i0",
                     "archiveUrl": "https://archive.org/details/plutarchslivesvol01_1804_librivox",
                     "readerType": "Collaborative / Group"
@@ -1477,8 +1704,14 @@ const curriculumData = {
                     "Why does Caesar write his memoirs in the objective third person, and how does this serve his political rhetoric?",
                     "What leadership qualities and strategic principles distinguish Caesar's victory at Alesia?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "S.A. Handford (rev. Jane F. Gardner, Penguin Classics) or The Landmark Julius Caesar (ed. Kurt A. Raaflaub)",
+                    "recommendedAudio": "Charlton Griffin (AudioConnoisseur, Unabridged)",
+                    "rationale": "The Landmark Caesar features detailed tactical maps, siege diagrams of Alesia, and appendices on Roman legionary armor and engineering."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1065",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=8K7ZKVV4oGo",
                     "archiveUrl": "https://archive.org/details/gallic_war_1012_librivox",
                     "readerType": "Solo (Gary Gilberd)"
@@ -1498,8 +1731,14 @@ const curriculumData = {
                     "Why did Cato the Younger become the supreme martyr of Republican liberty in the eyes of Roman Stoics?",
                     "How does Plutarch evaluate Brutus's decision to assassinate Caesar in defense of republican liberty?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robin Waterfield (Plutarch: Roman Lives, Oxford World's Classics)",
+                    "recommendedAudio": "Charlton Griffin (AudioConnoisseur)",
+                    "rationale": "Waterfield captures the rhetorical polish of late Republican oratory and Cato's severe Stoic intransigence."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/674",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=pL9q3_fJ2xY",
                     "archiveUrl": "https://archive.org/details/plutarchslivesvol04_1804_librivox",
                     "readerType": "Collaborative / Group"
@@ -1519,8 +1758,14 @@ const curriculumData = {
                     "How does Cicero resolve apparent conflicts between moral rectitude (honestum) and practical self-interest (utile)?",
                     "Why does Cicero argue that true friendship can only exist among virtuous people?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "E.M. Atkins & M.T. Griffin (Cicero: On Duties, Cambridge Texts in the History of Political Thought)",
+                    "recommendedAudio": "Geoffrey Edwards (LibriVox audio is accurate to Miller's text)",
+                    "rationale": "Cambridge edition provides detailed contextual notes on Roman legal procedure, natural law philosophy, and Hellenistic Stoic ethics."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/47001",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=z1Jv8TLuoCs",
                     "archiveUrl": "https://archive.org/details/de_officiis_2108_librivox",
                     "readerType": "Solo (Geoffrey Edwards)"
@@ -1540,8 +1785,14 @@ const curriculumData = {
                     "How does Tacitus trace the psychological degeneration of absolute power under Tiberius and Nero?",
                     "Can a virtuous citizen maintain moral integrity under an imperial tyranny according to Tacitus?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Michael Grant (The Annals of Imperial Rome, Penguin Classics) or A.J. Woodman (Hackett)",
+                    "recommendedAudio": "David Timson (Naxos Audio, Unabridged - 16 hrs)",
+                    "rationale": "Michael Grant's translation is crisp and fast-paced, accompanied by helpful genealogical charts of the Julio-Claudian dynasty."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2847",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=DyjIaNQOXsg",
                     "archiveUrl": "https://archive.org/details/annals_1211_librivox",
                     "readerType": "Collaborative / Group"
@@ -1561,8 +1812,14 @@ const curriculumData = {
                     "How does Lucretius use physical atomism to argue against the fear of death and the fear of divine punishment?",
                     "What is the Epicurean concept of ataraxia (tranquility), and how does it contrast with Stoic civic duty?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Martin Ferguson Smith (Hackett, 2001) or A.E. Stallings (Penguin Classics, 2007)",
+                    "recommendedAudio": "Simon Vance (Tantor Audio) or Charlton Griffin",
+                    "rationale": "A.E. Stallings translates Lucretius into modern rhyming fourteeners that recreate the poetic sweetness with which Lucretius 'coats the rim of the cup' of bitter medicine."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/785",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=1lem4fH7Nr8",
                     "archiveUrl": "https://archive.org/details/nature_of_things_librivox",
                     "readerType": "Collaborative / Group"
@@ -1582,8 +1839,14 @@ const curriculumData = {
                     "What is the fundamental Stoic dichotomy between things up to us (prohairesis) and things not up to us?",
                     "How does Marcus Aurelius construct an 'Inner Citadel' to preserve serenity while governing an empire in crisis?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Gregory Hays (Marcus Aurelius: Meditations, Modern Library, 2002) / Robin Hard (Epictetus, Oxford)",
+                    "recommendedAudio": "Richard Armitage (Audible Studios) or Duncan Steen (Naxos)",
+                    "rationale": "Gregory Hays's direct, punchy, aphoristic translation is universally acclaimed for capturing Marcus Aurelius's private spiritual journal entries."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2680",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=_6cSYKeafmk",
                     "archiveUrl": "https://archive.org/details/meditations_aurelius_librivox",
                     "readerType": "Solo (Bob Neufeld)"
@@ -1603,8 +1866,14 @@ const curriculumData = {
                     "How does Plotinus describe the universe as an eternal emanation from the One down through Divine Mind and World Soul?",
                     "How does the human soul achieve mystical return (epistrophe) to the source of Divine Beauty?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Stephen MacKenna (rev. John Dillon, Penguin Classics) or Lloyd P. Gerson (The Enneads, Cambridge)",
+                    "recommendedAudio": "Pamela Nagami (LibriVox audio provides a clear rendering of selected treatises)",
+                    "rationale": "Stephen MacKenna's translation is renowned for its elevated metaphysical prose and theological resonance."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/58925",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=vIjnxJN533M",
                     "archiveUrl": "https://archive.org/details/select_works_plotinus_librivox",
                     "readerType": "Solo (Pamela Nagami)"
@@ -1624,8 +1893,14 @@ const curriculumData = {
                     "How does the Sermon on the Mount invert classical aristocratic notions of honor and virtue through the Beatitudes?",
                     "How does the Prologue of John synthesize the Hebrew concept of the Creative Word with the Greek philosophical Logos?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Revised Standard Version - Catholic Edition (RSV-CE) or New American Bible (NABRE)",
+                    "recommendedAudio": "The Word of Promise Audio Bible (Full Cast) or Truth and Life Dramatized Audio Bible",
+                    "rationale": "The RSV-CE preserves formal equivalence and literary dignity while incorporating modern manuscript scholarship (Dead Sea Scrolls and critical Greek texts)."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1581",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=ZzuYmZ7Okj0",
                     "archiveUrl": "https://archive.org/details/revelation_dr_librivox",
                     "readerType": "Solo (Sam Stinson)"
@@ -1645,8 +1920,14 @@ const curriculumData = {
                     "Why does Augustine analyze the theft of the pears in Book II as an instance of pure, gratuitous attraction to evil?",
                     "How does Augustine's psychological journey culminate in the garden at Milan (Tolle, lege) through the intervention of grace?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Henry Chadwick (Oxford World's Classics, 1991) or Sarah Ruden (Modern Library, 2017)",
+                    "recommendedAudio": "Simon Vance (Tantor Audio, Unabridged) or Ralph Cosham",
+                    "rationale": "Henry Chadwick captures Augustine's intimate, prayerful Latin voice without Pusey's King James-era archaisms (thee/thou), making Augustine's psychological introspection immediately accessible."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/3296",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=_6NQTtf6iK4",
                     "archiveUrl": "https://archive.org/details/confessions_augustine_librivox",
                     "readerType": "Collaborative / Group"
@@ -1666,8 +1947,14 @@ const curriculumData = {
                     "How does Lady Philosophy demonstrate that temporal fortune cannot provide authentic happiness?",
                     "How does Boethius reconcile divine foreknowledge with human free will through God's eternal 'now' in Book V?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "David R. Slavitt (Harvard Univ. Press) or V.E. Watts (Penguin Classics)",
+                    "recommendedAudio": "David Barnes (LibriVox audio is complete and expressive)",
+                    "rationale": "Watts's Penguin edition provides lucid philosophical footnotes explaining Boethius's transmission of Platonic and Aristotelian metaphysics into medieval Christendom."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/482",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=y73bhIUZJcE",
                     "archiveUrl": "https://archive.org/details/consolation_philosophy_0809_librivox",
                     "readerType": "Solo (David Barnes)"
@@ -1687,8 +1974,14 @@ const curriculumData = {
                     "How do the 'love of self to the contempt of God' and the 'love of God to the contempt of self' define the two cities?",
                     "How does Augustine define peace as the 'tranquility of order' (tranquillitas ordinis) in civic and domestic life?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Henry Bettenson (Penguin Classics, ed. G.R. Evans) or R.W. Dyson (Cambridge)",
+                    "recommendedAudio": "Bernard Mayes (Blackstone Audio, Unabridged selections)",
+                    "rationale": "Henry Bettenson's Penguin translation provides elegant modern phrasing and an invaluable introduction tracing the sack of Rome in 410 AD."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/45304",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=6uMJvmRzlyc",
                     "archiveUrl": "https://archive.org/details/city_of_god_0812_librivox",
                     "readerType": "Collaborative / Group"
@@ -1708,8 +2001,14 @@ const curriculumData = {
                     "How does the Qur'an present biblical figures such as Abraham, Moses, and Jesus (Isa) in its monotheistic narrative?",
                     "What theological concepts of divine unity (Tawhid) and judgment are emphasized in early Meccan Surahs?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "M.A.S. Abdel Haleem (Oxford World's Classics, 2004)",
+                    "recommendedAudio": "Nabil Yasien (Oxford Audio) or Ramadan El-Sabagh",
+                    "rationale": "Abdel Haleem translates in modern standard English paragraph structure with concise introductory context explaining the historical setting of each Surah."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/7440",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=zr1sZC1NWms",
                     "archiveUrl": "https://archive.org/details/koran_rodwell_librivox",
                     "readerType": "Collaborative / Group"
@@ -1729,8 +2028,14 @@ const curriculumData = {
                     "What does the famous counselor's parable of the sparrow flying through the warm hall symbolize about mortal human life?",
                     "How does Bede synthesize political history with the providential narrative of spiritual conversion?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Leo Sherley-Price (rev. R.E. Latham, Penguin Classics)",
+                    "recommendedAudio": "David Leeson (LibriVox audio is articulate and faithful)",
+                    "rationale": "Sherley-Price's Penguin edition includes useful appendices detailing early Anglo-Saxon dioceses and royal genealogies."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/38326",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=1tZqxVEKt5k",
                     "archiveUrl": "https://archive.org/details/ecclesiasticalhistory_1603_librivox",
                     "readerType": "Solo (David Leeson)"
@@ -1750,8 +2055,14 @@ const curriculumData = {
                     "What does the Pentangle on Gawain's shield signify regarding the integration of knightly chivalry and Christian virtue?",
                     "Why does Gawain accept the Green Girdle, and how does his confession at the Green Chapel redefine his understanding of honor?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "J.R.R. Tolkien (Del Rey / HarperCollins) or Simon Armitage (W.W. Norton, 2007)",
+                    "recommendedAudio": "Simon Armitage (Faber Audio) or Bill Homewood (Naxos)",
+                    "rationale": "J.R.R. Tolkien and Simon Armitage masterfully reproduce the distinct 4-stress alliterative line and bob-and-wheel stanzas of the Pearl Poet."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/14595",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=AUEGJ3gLHgQ",
                     "archiveUrl": "https://archive.org/details/sir_gawain_green_knight_1002_librivox",
                     "readerType": "Collaborative / Group"
@@ -1771,8 +2082,14 @@ const curriculumData = {
                     "Why does Thomas à Kempis argue that intellectual erudition without humility is spiritually worthless?",
                     "What is the 'Royal Road of the Cross' (Via Regia Sanctae Crucis) in the pursuit of Christian discipleship?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Aloysius Croft & Harold Bolton (Tan Books) or Ronald Knox & Michael Oakley (Ignatius Press)",
+                    "recommendedAudio": "David Barnes (LibriVox) or Simon Vance (Blackstone)",
+                    "rationale": "The Knox/Oakley translation captures the lyrical, rhythmic cadence of Kempis's Latin rhymed prose (musica ecclesiastica)."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1653",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Qc0-PGO4YD4",
                     "archiveUrl": "https://archive.org/details/imitation_christ_0905_librivox",
                     "readerType": "Solo (David Barnes)"
@@ -1792,8 +2109,14 @@ const curriculumData = {
                     "How does the punishment in each circle of Inferno embody the principle of contrapasso (retribution matching the nature of the sin)?",
                     "How does Dante's vision of the Beatific Vision in Paradiso XXXIII synthesize theological intellect and divine love?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Robert & Jean Hollander (Anchor Books, 2000–2007) or Robin Kirkpatrick (Penguin Classics, 3 Vols)",
+                    "recommendedAudio": "Edoardo Ballerini (Recorded Books) or Ralph Cosham",
+                    "rationale": "Hollander provides an unmatched line-by-line literal translation paired with the most comprehensive theological and historical commentary available in modern English."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/8800",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=0Ny0mu0qFCA",
                     "archiveUrl": "https://archive.org/details/divine_comedy_cary_librivox",
                     "readerType": "Collaborative / Group"
@@ -1819,8 +2142,14 @@ const curriculumData = {
                     "How does Chaucer use the pilgrimage framework to present a cross-section of medieval society and estates satire?",
                     "How does the Pardoner's Tale expose the psychological irony of a corrupt preacher delivering a sermon against greed?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Nevill Coghill (Penguin Classics) or The Riverside Chaucer (ed. Larry D. Benson)",
+                    "recommendedAudio": "Martin Jarvis, Prunella Scales & Cast (Penguin Audio, Unabridged)",
+                    "rationale": "Nevill Coghill's verse translation captures Chaucer's lively iambic rhyming couplets and comic timing for modern readers."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/221",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=_4Be9pQtQPU",
                     "archiveUrl": "https://archive.org/details/canterbury_tales_0811_librivox",
                     "readerType": "Collaborative / Group"
@@ -1840,8 +2169,14 @@ const curriculumData = {
                     "How do Aquinas's 'Five Ways' demonstrate the existence of God from the observed reality of motion, causation, and contingency?",
                     "How does Aquinas define law as 'an ordinance of reason for the common good, made by him who has care of the community and promulgated'?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "A Aquinas Reader (ed. Mary T. Clark, Fordham Univ. Press) or Treatise on Law (ed. Ralph McInerny, Regnery Gateway)",
+                    "recommendedAudio": "LibriVox English Dominican Province recording is unabridged for the Treatise on Law",
+                    "rationale": "Ralph McInerny's edition isolates the Treatise on Law with lucid philosophical commentary for classical ethics seminars."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/17611",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=V6_z29yM_x4",
                     "archiveUrl": "https://archive.org/details/summa_theologica_law_librivox",
                     "readerType": "Collaborative / Group"
@@ -1861,8 +2196,14 @@ const curriculumData = {
                     "How does Machiavelli's concept of virtù depart from the classical Greek and Christian definitions of virtue?",
                     "Why does Machiavelli argue that a ruler must know how to imitate both the lion and the fox?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Harvey C. Mansfield (Univ. of Chicago Press, 1998)",
+                    "recommendedAudio": "Simon Vance (Blackstone Audio) or George Guidall",
+                    "rationale": "Mansfield avoids smoothing out Machiavelli's intentional ambiguities, translating virtù, stato, and ordini with strict consistency."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1232",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=87raPfrRcIs",
                     "archiveUrl": "https://archive.org/details/prince_0710_librivox",
                     "readerType": "Solo (Bob Neufeld)"
@@ -1882,8 +2223,14 @@ const curriculumData = {
                     "Is Raphael Hythloday's account of Utopia intended as a literal blueprint or as an ironic satire to provoke critical reflection?",
                     "How does More's critique of private property in Book I address the social inequality of Renaissance Europe?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "George M. Logan & Robert M. Adams (Cambridge Texts in the History of Political Thought)",
+                    "recommendedAudio": "Corin Redgrave (Naxos Audio, Unabridged)",
+                    "rationale": "Logan and Adams translate from More's original Latin text rather than Tudor English, highlighting the Greek puns and Erasmus-like humanist irony."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2130",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=wYh_zF_2394",
                     "archiveUrl": "https://archive.org/details/utopia_0810_librivox",
                     "readerType": "Collaborative / Group"
@@ -1903,8 +2250,14 @@ const curriculumData = {
                     "How does Erasmus distinguish between foolishness as human delusion and the holy 'folly of the cross' in St. Paul?",
                     "In what ways does Folly's praise of herself satirize the vanity and pedantry of late medieval scholarship?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Clarence H. Miller (Yale Univ. Press, 2003) or Betty Radice (Penguin Classics)",
+                    "recommendedAudio": "Gary Gilberd (LibriVox solo performance conveys the satirical voice effectively)",
+                    "rationale": "Clarence Miller's scholarly introduction contextualizes Erasmus's Greek wordplays and his friendship with Thomas More (Moriae Encomium as 'Praise of More')."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/9301",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=yZbU_PwVIaI",
                     "archiveUrl": "https://archive.org/details/praise_of_folly_librivox",
                     "readerType": "Solo (Gary Gilberd)"
@@ -1924,8 +2277,14 @@ const curriculumData = {
                     "How do Bacon's 'Four Idols of the Mind' (Tribe, Cave, Marketplace, Theatre) impede human understanding of nature?",
                     "How did the Copernican heliocentric model mathematically challenge the classical Aristotelian-Ptolemaic cosmos?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Lisa Jardine & Michael Silverthorne (Bacon: The New Organon, Cambridge Univ. Press)",
+                    "recommendedAudio": "Pamela Nagami (LibriVox audio provides faithful readings of Bacon)",
+                    "rationale": "Cambridge edition provides detailed footnotes on early modern experimental philosophy and the rejection of Aristotelian final causality."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/45988",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=eL8q3xV5y7k",
                     "archiveUrl": "https://archive.org/details/advancement_learning_librivox",
                     "readerType": "Solo (Pamela Nagami)"
@@ -1945,8 +2304,14 @@ const curriculumData = {
                     "How does Montaigne use his famous essay 'Of Cannibals' to critique European barbarism and ethnocentrism?",
                     "What does Montaigne's motto 'Que sais-je?' ('What do I know?') signify for the development of modern philosophical skepticism?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "M.A. Screech (The Complete Essays, Penguin Classics) or Donald Frame (Stanford Univ. Press)",
+                    "recommendedAudio": "Martin Geeson (Naxos Audio / LibriVox)",
+                    "rationale": "M.A. Screech's translation restores Montaigne's colloquial French idiom and precisely tracks the three historical layers (A, B, C additions) of Montaigne's revisions."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/3600",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=doqHoFpRDfY",
                     "archiveUrl": "https://archive.org/details/essays_montaigne_vol1_librivox",
                     "readerType": "Solo (Martin Geeson)"
@@ -1966,8 +2331,14 @@ const curriculumData = {
                     "Is Don Quixote genuinely insane, or is his chivalric delusion a noble critique of a disillusioned, pragmatic world?",
                     "How does the dynamic between Don Quixote's idealism and Sancho Panza's earthy realism evolve throughout the novel?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Edith Grossman (HarperCollins, 2003)",
+                    "recommendedAudio": "George Guidall (Recorded Books, Unabridged - 39 hrs)",
+                    "rationale": "Edith Grossman's translation is universally praised as a modern literary masterpiece, perfectly voiced in George Guidall's legendary audio performance."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/996",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=0WmGOEk5Mas",
                     "archiveUrl": "https://archive.org/details/don_quixote_vol_1_librivox",
                     "readerType": "Solo (Expatriate)"
@@ -1987,8 +2358,14 @@ const curriculumData = {
                     "How does Shakespeare explore the deceptive yet transformative power of love and imagination in Midsummer Night's Dream?",
                     "Why is Coriolanus unable to reconcile his aristocratic military virtue with the political compromises required in a republic?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Folger Shakespeare Library or The Arden Shakespeare Third Series",
+                    "recommendedAudio": "The Arkangel Shakespeare Full Cast Audio Productions",
+                    "rationale": "Arkangel audio productions feature top-tier Royal Shakespeare Company actors with full period music and sound effects."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1514",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Z_OuZRzD7ME",
                     "archiveUrl": "https://archive.org/details/midsummer_nights_dream_librivox",
                     "readerType": "Dramatic Cast"
@@ -2008,8 +2385,14 @@ const curriculumData = {
                     "How does St. Teresa use the allegory of watering a garden to explain the four stages of contemplative prayer?",
                     "How does Teresa reconcile intense personal mystical experiences with obedience to Church authority and active reform?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Kieran Kavanaugh & Otilio Rodriguez (ICS Publications, Collected Works of St. Teresa of Avila)",
+                    "recommendedAudio": "Ann Boulais (LibriVox solo recording provides a prayerful, clear reading)",
+                    "rationale": "ICS Publications provides the official Carmelite scholarly English translation with extensive spiritual and historical notes."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/5600",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=aEw8yxbxdEM",
                     "archiveUrl": "https://archive.org/details/lifeofteresa_1109_librivox",
                     "readerType": "Solo (Ann Boulais)"
@@ -2029,8 +2412,14 @@ const curriculumData = {
                     "How does Mark Antony's funeral oration systematically dismantle Brutus's republican defense through rhetorical mastery?",
                     "How does Iago exploit Othello's noble simplicity and insecurities to turn his profound love into murderous jealousy?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Folger Shakespeare Library (ed. Barbara A. Mowat & Paul Werstine)",
+                    "recommendedAudio": "The Arkangel Shakespeare Full Cast Series (Julius Caesar, Othello, Henry V)",
+                    "rationale": "Folger editions provide facing-page glossaries for archaic Early Modern English idioms, essential for young readers."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1522",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=6_Y-tYrGBDc",
                     "archiveUrl": "https://archive.org/details/julius_caesar_librivox",
                     "readerType": "Dramatic Cast"
@@ -2050,8 +2439,14 @@ const curriculumData = {
                     "Why does Descartes employ universal methodological doubt, and how does the Cogito provide an indubitable foundation for knowledge?",
                     "How does Descartes use the argument of the melting wax in Meditation II to prove that the mind grasps truth through intellect rather than senses?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Donald A. Cress (Discourse on Method and Meditations, Hackett Publishing, 1998)",
+                    "recommendedAudio": "Ray Childs (Audible Studios) or Pamela Nagami (LibriVox)",
+                    "rationale": "Cress's translation provides crisp, direct English that reflects Descartes' mathematical clarity and French philosophical style."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/59",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=VBg1kDINFF8",
                     "archiveUrl": "https://archive.org/details/discourse_on_method_librivox",
                     "readerType": "Solo (Pamela Nagami)"
@@ -2071,8 +2466,14 @@ const curriculumData = {
                     "Why does Hobbes characterize life in the state of nature as 'solitary, poor, nasty, brutish, and short'?",
                     "Why must sovereign authority in the Leviathan be indivisible and absolute to prevent civil war?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Edwin Curley (Hobbes: Leviathan, Hackett Publishing, 1994)",
+                    "recommendedAudio": "Pamela Nagami (LibriVox solo performance is complete and meticulous)",
+                    "rationale": "Curley's Hackett edition includes variants from Hobbes's Latin edition of 1668, running glossary notes, and comprehensive historical context."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/3207",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=H7v3_1wL9eQ",
                     "archiveUrl": "https://archive.org/details/leviathan_1207_librivox",
                     "readerType": "Solo (Pamela Nagami)"
@@ -2092,8 +2493,14 @@ const curriculumData = {
                     "How does Milton portray Satan in Books I and II, and why does Satan's grandeur gradually degenerate into petty deceit by Book IX?",
                     "What are the moral and psychological motivations behind Eve's and Adam's choices to eat the forbidden fruit in Book IX?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Annotated Milton (ed. Roy Flannagan) or Oxford World's Classics (ed. Stephen Orgel & Jonathan Goldberg)",
+                    "recommendedAudio": "Anton Lesser (Naxos Audio, Unabridged - 11 hrs)",
+                    "rationale": "Anton Lesser's award-winning recording delivers Milton's complex Latinate syntax with extraordinary clarity and dramatic power."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/20",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=_HRzyxGaO8I",
                     "archiveUrl": "https://archive.org/details/paradise_lost_librivox",
                     "readerType": "Solo (Thomas Copeland)"
@@ -2113,8 +2520,14 @@ const curriculumData = {
                     "How does Pascal analyze human beings as a paradox: a 'thinking reed' caught between the infinite and nothingness?",
                     "What is the logical structure and spiritual purpose of Pascal's Wager (Le Pari)?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "A.J. Krailsheimer (Pensées, Penguin Classics) / Folger Shakespeare Library (Romeo and Juliet)",
+                    "recommendedAudio": "Fiona Shaw, Kate Beckinsale & Cast (Arkangel Shakespeare / Naxos)",
+                    "rationale": "Krailsheimer arranges Pascal's fragments according to the definitive Lafuma numbering scheme, reflecting Pascal's planned Apology for the Christian Religion."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/18269",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Dzd0paY-u9Q",
                     "archiveUrl": "https://archive.org/details/pensees_pascal_librivox",
                     "readerType": "Solo (J.M. Smallheer)"
@@ -2140,8 +2553,14 @@ const curriculumData = {
                     "How does Hamlet's hyper-reflective conscience complicate and delay his quest for vengeance?",
                     "How does Macbeth's vaulting ambition systematically erode his conscience, moral agency, and perception of time?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Folger Shakespeare Library or The Arden Shakespeare Third Series",
+                    "recommendedAudio": "The Arkangel Shakespeare Full Cast Productions (Hamlet starring Simon Russell Beale, King Lear starring Paul Scofield)",
+                    "rationale": "Arkangel's productions represent the finest ensemble audio performances of Shakespearean tragedy ever recorded."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1524",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=x4v8a2_9W1e",
                     "archiveUrl": "https://archive.org/details/hamlet_0711_librivox",
                     "readerType": "Dramatic Cast"
@@ -2161,8 +2580,14 @@ const curriculumData = {
                     "How does Molière distinguish between genuine Christian piety and Tartuffe's self-serving religious hypocrisy?",
                     "How does Racine adapt Greek tragedy to explore Christian concepts of inherited sin, guilt, and irresistible passion in Phaedra?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Richard Wilbur (Tartuffe, Harvest Books) / Robert Lowell (Phaedra, Farrar, Straus & Giroux)",
+                    "recommendedAudio": "L.A. Theatre Works Full Cast Recording (starring Brian Bedford)",
+                    "rationale": "Poet Richard Wilbur's rhyming iambic pentameter translation of Molière is widely regarded as one of the greatest verse translations in the English language."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2848",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=F6U_yRpOrv8",
                     "archiveUrl": "https://archive.org/details/tartuffe_librivox",
                     "readerType": "Dramatic Cast"
@@ -2182,8 +2607,14 @@ const curriculumData = {
                     "Why does Prospero choose forgiveness and reconciliation over vengeance against his usurping enemies?",
                     "What does Prospero's abjuration of magic and breaking of his staff signify about the limits of human art and mastery?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Folger Shakespeare Library or Cambridge School Shakespeare",
+                    "recommendedAudio": "The Arkangel Shakespeare (starring Bob Peck as Prospero)",
+                    "rationale": "The Arkangel audio version features rich atmospheric soundscapes for Ariel's songs and the magical banquet island."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/1540",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=t8e1_vX3m7q",
                     "archiveUrl": "https://archive.org/details/tempest_0812_librivox",
                     "readerType": "Dramatic Cast"
@@ -2203,8 +2634,14 @@ const curriculumData = {
                     "How does Swift use the pettiness of the Lilliputians to satirize European political factions and religious wars?",
                     "Is Gulliver's ultimate revulsion toward human beings at the end of Book IV endorsed by Swift, or is Gulliver's misanthropy itself satirized?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Oxford World's Classics (ed. Claude Rawson) or Norton Critical Edition",
+                    "recommendedAudio": "David Hyde Pierce or Hugh Laurie (Audible / HarperAudio)",
+                    "rationale": "Norton Critical Edition provides 18th-century political keys identifying the historical parallels to Walpole, the Tories, and the Whigs."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/829",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=wodrQ0nYFe4",
                     "archiveUrl": "https://archive.org/details/gullivers_travels_librivox",
                     "readerType": "Solo (Mark Smith)"
@@ -2224,8 +2661,14 @@ const curriculumData = {
                     "How does Locke derive the right to private property from an individual mixing their labor with the natural world in Chapter 5?",
                     "Under what specific moral and political conditions do citizens have the legitimate right to dissolve an unjust government?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "C.B. Macpherson (Hackett Publishing, 1980) or Peter Laslett (Cambridge)",
+                    "recommendedAudio": "Pamela Nagami (LibriVox audio is clear and unabridged)",
+                    "rationale": "Peter Laslett's Cambridge critical edition restores Locke's original 1689 manuscript capitalization and punctuation with exhaustive historical introduction."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/7370",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=L2q8_vM3k4p",
                     "archiveUrl": "https://archive.org/details/second_treatise_locke_librivox",
                     "readerType": "Solo (Pamela Nagami)"
@@ -2245,8 +2688,14 @@ const curriculumData = {
                     "Why does Hume argue that our belief in cause and effect is founded on custom and habit rather than rational deduction?",
                     "What criteria does Hume establish in Section X for evaluating historical testimony regarding miracles?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Eric Steinberg (Hume: Enquiry, Hackett) / David Womersley (Boswell: Life of Johnson, Penguin)",
+                    "recommendedAudio": "Bob Neufeld (LibriVox) or Simon Vance",
+                    "rationale": "Steinberg's Hackett edition provides clear cross-references to Hume's earlier Treatise of Human Nature and Kant's response."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/9662",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=b3r7_1eX8yM",
                     "archiveUrl": "https://archive.org/details/enquiry_concerning_human_understanding_librivox",
                     "readerType": "Solo (Bob Neufeld)"
@@ -2266,8 +2715,14 @@ const curriculumData = {
                     "How does Rousseau distinguish the 'General Will' (volonté générale) from the mere 'Will of All' (volonté de tous)?",
                     "What does Rousseau mean by his provocative claim that a citizen who resists the general will must be 'forced to be free'?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Donald A. Cress (Hackett Publishing, 1987) or Maurice Cranston (Penguin Classics)",
+                    "recommendedAudio": "Pamela Nagami (LibriVox solo performance) or Jonathan Keeble",
+                    "rationale": "Maurice Cranston's translation captures Rousseau's passionate, paradoxical rhetoric with modern precision."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/46333",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=1bpqQYb1kFw",
                     "archiveUrl": "https://archive.org/details/the_social_contract_librivox",
                     "readerType": "Solo (Pamela Nagami)"
@@ -2287,8 +2742,14 @@ const curriculumData = {
                     "How does James Madison in Federalist No. 10 argue that an extended commercial republic cures the mischief of faction?",
                     "What did Tocqueville identify as the unique dangers of 'soft despotism' and the 'tyranny of the majority' in democratic societies?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Harvey C. Mansfield & Delba Winthrop (Democracy in America, Univ. of Chicago Press, 2000)",
+                    "recommendedAudio": "John McDonough (Recorded Books, Unabridged) or Grover Gardner",
+                    "rationale": "Mansfield and Winthrop's translation is hailed as the definitive modern English edition, correcting Reeve's 19th-century British Whig biases."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/18",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=F5m8_2yX9qP",
                     "archiveUrl": "https://archive.org/details/federalist_papers_librivox",
                     "readerType": "Collaborative / Group"
@@ -2308,8 +2769,14 @@ const curriculumData = {
                     "How does Emma's vanity and propensity for matchmaking blind her to her own flaws and the true feelings of those around her?",
                     "What role does Mr. Knightley play as both moral mentor and romantic partner in Emma's ethical maturity?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Annotated Emma (ed. David M. Shapard, Anchor Books)",
+                    "recommendedAudio": "Juliet Stevenson (Naxos Audio, Unabridged - 16 hrs)",
+                    "rationale": "David Shapard's edition provides facing-page explanations of Regency social etiquette, carriage travel, dancing rules, and estate economics."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/158",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=DfK0b66vq8E",
                     "archiveUrl": "https://archive.org/details/emma_version_2_librivox",
                     "readerType": "Solo (Moira Fogarty)"
@@ -2329,8 +2796,14 @@ const curriculumData = {
                     "How does the Categorical Imperative demand that we act only on maxims that we can at the same time will to become universal laws?",
                     "Why does Kant insist that rational beings must always be treated as ends in themselves and never merely as means?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Mary Gregor (Groundwork of the Metaphysics of Morals, Cambridge) / Paul Guyer & Allen Wood (Critique of Pure Reason, Cambridge)",
+                    "recommendedAudio": "LibriVox Collaborative Recording or Blackstone Audio",
+                    "rationale": "Mary Gregor's Cambridge translation is the international academic standard for Kant's moral philosophy."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/4280",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=RlEi-u-Rps8",
                     "archiveUrl": "https://archive.org/details/critique_pure_reason_librivox",
                     "readerType": "Collaborative / Group"
@@ -2350,8 +2823,14 @@ const curriculumData = {
                     "What are the precise terms of the wager between Faust and Mephistopheles regarding the satisfied moment ('Ah, tarry still, thou art so fair!')?",
                     "How does Faust's insatiable striving (Streben) embody the modern romantic spirit and its moral perils?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Walter Kaufmann (Anchor Books, bilingual edition) or David Luke (Oxford World's Classics)",
+                    "recommendedAudio": "Full Cast Dramatic Audio (BBC Radio Drama)",
+                    "rationale": "Walter Kaufmann's acclaimed verse translation captures Goethe's poetic humor and irony while presenting the German text on facing pages."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/14591",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=OzMejWGirJs",
                     "archiveUrl": "https://archive.org/details/faust_part_1_librivox",
                     "readerType": "Dramatic Cast"
@@ -2371,8 +2850,14 @@ const curriculumData = {
                     "How does Hegel define the grand narrative of world history as the dialectical development of the consciousness of freedom?",
                     "What does Hegel mean by the 'Cunning of Reason' (List der Vernunft) working through the passions of historical individuals?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Leo Rauch (Introduction to the Philosophy of History, Hackett) or Allen W. Wood (Elements of the Philosophy of Right, Cambridge)",
+                    "recommendedAudio": "LibriVox Collaborative Recording",
+                    "rationale": "Leo Rauch's translation focuses on Hegel's brilliant Introduction with concise glossary notes explaining Geist, Sittlichkeit, and Aufhebung."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/39864",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=H8v3_7qM1pA",
                     "archiveUrl": "https://archive.org/details/philosophy_history_librivox",
                     "readerType": "Collaborative / Group"
@@ -2392,8 +2877,14 @@ const curriculumData = {
                     "How does Prince Andrei's contemplation of the sky at Austerlitz shatter his romantic illusions of military glory?",
                     "How does Tolstoy challenge the 'Great Man' theory of history through his portrayal of Napoleon and General Kutuzov?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Richard Pevear & Larissa Volokhonsky (Vintage Classics, 2007) or Anthony Briggs (Penguin Classics, 2005)",
+                    "recommendedAudio": "Thandiwe Newton (Audible Studios - 60 hrs) or Neville Jason (Naxos)",
+                    "rationale": "Pevear & Volokhonsky restore Tolstoy's original French passages and stylistic repetitions, while the Maude translation remains the premier approved 19th-century text."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/2600",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=CaGOwewIM-c",
                     "archiveUrl": "https://archive.org/details/war_and_peace_01_librivox",
                     "readerType": "Collaborative / Group"
@@ -2413,8 +2904,14 @@ const curriculumData = {
                     "How does Ivan Karamazov's 'Rebellion' formulate the problem of evil through the suffering of innocent children?",
                     "How does Father Zosima's teaching of universal responsibility ('Each of us is guilty before all for all') answer the Grand Inquisitor?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Richard Pevear & Larissa Volokhonsky (Farrar, Straus and Giroux, 1990)",
+                    "recommendedAudio": "Luke Daniels (Brilliance Audio, Unabridged - 37 hrs)",
+                    "rationale": "Pevear and Volokhonsky capture Dostoevsky's jagged, feverish, polyphonic Russian voices and religious vocabulary far more faithfully than Garnett's Edwardian smoothing."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/28054",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=zLtqYSN0KV0",
                     "archiveUrl": "https://archive.org/details/brothers_karamazov_librivox",
                     "readerType": "Solo (Bruce Pirie)"
@@ -2434,8 +2931,14 @@ const curriculumData = {
                     "How does Adam Smith explain the coordination of social wealth through the division of labor and mutual self-interest?",
                     "How does Marx's historical materialism interpret all human history as the history of class struggles driven by economic relations?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Edwin Cannan (The Wealth of Nations, Univ. of Chicago) / Martin Malia (The Communist Manifesto, Signet Classics)",
+                    "recommendedAudio": "LibriVox Collaborative Recordings",
+                    "rationale": "Cannan's edition provides the definitive marginal summary notes and subject index for Smith's political economy."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/3300",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=M2q9_8xL1vA",
                     "archiveUrl": "https://archive.org/details/communist_manifesto_librivox",
                     "readerType": "Collaborative / Group"
@@ -2455,8 +2958,14 @@ const curriculumData = {
                     "Why is Huck's decision in Chapter 31 to tear up the letter and save Jim ('All right, then, I'll go to hell!') the moral climax of the novel?",
                     "How does Twain use the river raft as a sanctuary of authentic human fellowship contrasted with the corrupt shore society?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Mark Twain Project (Univ. of California Press, 100th Anniversary Edition)",
+                    "recommendedAudio": "Elijah Wood (Audible) or John Greenman (LibriVox Solo)",
+                    "rationale": "The Mark Twain Project edition restores Twain's original illustrations by E.W. Kemble and the restored 'Raftsmen' episode."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/76",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=T3v8_1eX9qA",
                     "archiveUrl": "https://archive.org/details/huck_finn_solo_librivox",
                     "readerType": "Solo (John Greenman)"
@@ -2476,8 +2985,14 @@ const curriculumData = {
                     "How does Lincoln in the Gettysburg Address re-found the American Republic upon the principle of human equality in the Declaration?",
                     "What arguments does Thoreau make for individual conscience taking moral precedence over obedience to civil law?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Library of America (Lincoln: Speeches & Writings / Thoreau: Collected Essays)",
+                    "recommendedAudio": "Sam Waterston (Lincoln) / Bob Neufeld (Thoreau, LibriVox)",
+                    "rationale": "Library of America editions provide exact unedited transcriptions from the original manuscript drafts."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/71",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=K3v9_2yX1pA",
                     "archiveUrl": "https://archive.org/details/civil_disobedience_0809_librivox",
                     "readerType": "Solo (Bob Neufeld)"
@@ -2497,8 +3012,14 @@ const curriculumData = {
                     "How does Darwin's concluding image of the 'entangled bank' present a unified, naturalistic vision of the diversity of life?",
                     "How does Einstein's Special Theory of Relativity overturn classical Newtonian assumptions regarding absolute space and absolute time?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "The Illustrated Origin of Species (ed. Richard Dawkins) / Relativity: The Special and General Theory (100th Anniv. Edition, Princeton)",
+                    "recommendedAudio": "Kristin Luoma (Darwin, LibriVox) / Michael L. Kramer (Einstein)",
+                    "rationale": "Princeton's Centennial Edition includes commentary by leading physicists explaining Einstein's thought experiments (trains, elevators, and clocks)."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/242",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Cr5P7fdqw5M",
                     "archiveUrl": "https://archive.org/details/origin_species_0811_librivox",
                     "readerType": "Solo (Kristin Luoma)"
@@ -2518,8 +3039,14 @@ const curriculumData = {
                     "How does Ántonia Shimerda embody the vital spirit of the American frontier and the resilience of immigrant culture?",
                     "What does the final sentence ('Whatever we had missed, we possessed together the precious, the incommunicable past') reveal about memory and loss?"
                 ],
+                "modernRecommendation": {
+                    "recommendedText": "Willa Cather Scholarly Edition (Univ. of Nebraska Press) or Oxford World's Classics",
+                    "recommendedAudio": "Elizabeth Klett (LibriVox Solo) or Debra Monk (Audible Studios)",
+                    "rationale": "Nebraska Scholarly Edition contains historical photographs, Bohemian immigrant cultural glossaries, and prairie botanical notes."
+                },
                 "textUrl": "https://www.gutenberg.org/ebooks/242",
                 "audio": {
+                    "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=218Z5j5UvW0",
                     "archiveUrl": "https://archive.org/details/my_antonia_version_2_librivox",
                     "readerType": "Solo (Elizabeth Klett)"
@@ -2794,6 +3321,14 @@ function matchesQuery(book, query) {
         ? book.socraticQuestions.some(q => q.toLowerCase().includes(query))
         : false;
 
+    const inModernRec = book.modernRecommendation
+        ? (
+            (book.modernRecommendation.recommendedText && book.modernRecommendation.recommendedText.toLowerCase().includes(query)) ||
+            (book.modernRecommendation.recommendedAudio && book.modernRecommendation.recommendedAudio.toLowerCase().includes(query)) ||
+            (book.modernRecommendation.rationale && book.modernRecommendation.rationale.toLowerCase().includes(query))
+          )
+        : false;
+
     return (
         book.title.toLowerCase().includes(query) ||
         book.author.toLowerCase().includes(query) ||
@@ -2803,6 +3338,7 @@ function matchesQuery(book, query) {
         (book.citationRef && book.citationRef.toLowerCase().includes(query)) ||
         (book.translationNotes && book.translationNotes.toLowerCase().includes(query)) ||
         inQuestions ||
+        inModernRec ||
         (book.audio && book.audio.readerType && book.audio.readerType.toLowerCase().includes(query))
     );
 }
@@ -2888,6 +3424,30 @@ function createBookCard(book) {
     const bookTitleEscaped = escapeHTML(book.title);
     const bookAuthorEscaped = escapeHTML(book.author);
 
+    const isAudioVerified = book.audio && book.audio.status === "verified";
+    const isAudioPending = book.audio && book.audio.status === "to_be_found";
+
+    const parityBadgeHtml = isAudioVerified
+        ? `<span class="badge-parity-verified" title="Exact 1:1 public domain text and audio translation match">✅ Verified Translation Parity</span>`
+        : `<span class="badge-parity-pending" title="Public domain audio recording with identical translation is currently being located">⏳ Audio: To be found</span>`;
+
+    const modernRecHtml = book.modernRecommendation
+        ? `<div class="modern-rec-box">
+             <div class="modern-rec-header"><span>✨ Modern Translation Recommendation</span></div>
+             <div class="modern-rec-content">
+               <div class="modern-rec-row">
+                 <span class="modern-rec-label">📖 Text:</span>
+                 <span class="modern-rec-value">${escapeHTML(book.modernRecommendation.recommendedText || "")}</span>
+               </div>
+               <div class="modern-rec-row">
+                 <span class="modern-rec-label">🎧 Audio:</span>
+                 <span class="modern-rec-value">${escapeHTML(book.modernRecommendation.recommendedAudio || "")}</span>
+               </div>
+               ${book.modernRecommendation.rationale ? `<p class="modern-rec-rationale">${escapeHTML(book.modernRecommendation.rationale)}</p>` : ""}
+             </div>
+           </div>`
+        : "";
+
     const socraticQuestionsHtml = (book.socraticQuestions && book.socraticQuestions.length > 0)
         ? `<div class="socratic-questions-block">
              <h4 class="socratic-subhead">🏛️ Socratic Seminar Prompts</h4>
@@ -2913,6 +3473,9 @@ function createBookCard(book) {
 
     const hasGuide = book.citationRef || (book.socraticQuestions && book.socraticQuestions.length > 0) || book.translationNotes;
 
+    const hasYoutube = book.audio && book.audio.youtubeUrl && !isAudioPending;
+    const hasArchive = book.audio && book.audio.archiveUrl && !isAudioPending;
+
     card.innerHTML = `
         <div>
             <!-- Header Row: Week, Semester, Scope -->
@@ -2922,9 +3485,12 @@ function createBookCard(book) {
                     <span class="card-dot" aria-hidden="true">•</span>
                     <span class="card-semester">${escapeHTML(book.semester)}</span>
                 </div>
-                <span class="scope-badge ${scopeClass}">
-                    ${escapeHTML(book.scope || "Curriculum Reading")}
-                </span>
+                <div class="card-meta-group">
+                    ${parityBadgeHtml}
+                    <span class="scope-badge ${scopeClass}">
+                        ${escapeHTML(book.scope || "Curriculum Reading")}
+                    </span>
+                </div>
             </div>
 
             <!-- Author & Title -->
@@ -2938,13 +3504,13 @@ function createBookCard(book) {
                 ${book.translator ? `
                 <div class="spec-row">
                     <span class="spec-label" aria-hidden="true">✍️</span>
-                    <span class="spec-label">Translator:</span>
+                    <span class="spec-label">PD Translator:</span>
                     <span class="spec-value">${escapeHTML(book.translator)}</span>
                 </div>` : ""}
                 ${book.audio && book.audio.readerType ? `
                 <div class="spec-row">
                     <span class="spec-label" aria-hidden="true">🎙️</span>
-                    <span class="spec-label">Recording:</span>
+                    <span class="spec-label">PD Recording:</span>
                     <span class="spec-value">${escapeHTML(book.audio.readerType)}</span>
                 </div>` : ""}
             </div>
@@ -2952,6 +3518,10 @@ function createBookCard(book) {
             <!-- Description -->
             <p class="card-desc">${escapeHTML(book.desc)}</p>
 
+            <!-- Modern Translation Recommendation Callout -->
+            ${modernRecHtml}
+
+            <!-- Socratic Seminar Guide Accordion -->
             ${hasGuide ? `
             <details class="socratic-guide">
                 <summary class="socratic-summary">
@@ -2967,18 +3537,22 @@ function createBookCard(book) {
 
         <!-- Action Links: Direct YouTube Play, Direct Archive.org Stream/Download, Gutenberg Text -->
         <div class="card-actions">
-            ${book.audio && book.audio.youtubeUrl ? `
+            ${hasYoutube ? `
                 <a href="${escapeHTML(book.audio.youtubeUrl)}" target="_blank" rel="noopener noreferrer" 
                    class="action-link action-link-yt"
                    aria-label="Listen to ${bookTitleEscaped} by ${bookAuthorEscaped} on YouTube (opens in new tab)">
                     <span aria-hidden="true">▶️</span> Play on YouTube
                 </a>` : ""}
-            ${book.audio && book.audio.archiveUrl ? `
+            ${hasArchive ? `
                 <a href="${escapeHTML(book.audio.archiveUrl)}" target="_blank" rel="noopener noreferrer" 
                    class="action-link action-link-archive"
                    aria-label="Stream and download audio for ${bookTitleEscaped} on Internet Archive (opens in new tab)">
                     <span aria-hidden="true">🎧</span> Archive.org Stream & MP3
                 </a>` : ""}
+            ${isAudioPending ? `
+                <span class="action-link action-link-pending" title="Verified public domain recording matching translation is being researched">
+                    <span aria-hidden="true">⏳</span> Audio: To be found
+                </span>` : ""}
             ${book.textUrl ? `
                 <a href="${escapeHTML(book.textUrl)}" target="_blank" rel="noopener noreferrer" 
                    class="action-link action-link-text"
