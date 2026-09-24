@@ -44,9 +44,24 @@ This project provides high school and college students, educators, and independe
 
 * **Multi-Source Verified Audio**: Direct links to full audiobooks on YouTube and embedded streaming players on Internet Archive with free `.mp3` and `.m4b` downloads.
 * **Exact Text Parity**: Project Gutenberg and CCEL links mapped to the matching translator.
-* **Metadata Badges**: Identifies translation credits, recording formats (Solo, Dramatic Cast, Group), and scope (Full Work vs. Selected Readings).
-* **Live Search**: Instant filtering across authors, titles, translators, reading weeks, and formats.
-* **Email Access Gate**: Client-side access modal with local storage persistence and guest preview mode.
+* **Global Cross-Grade Search**: Instant, debounced filtering across all 4 grades with one-click grade switching.
+* **Deep Linking & State Sync**: Browser URL query parameters (`?grade=10&q=augustine`) support bookmarking and history navigation.
+* **Production-Grade Styling**: High-performance CSS without runtime script bloat.
+* **Full Accessibility (WCAG 2.1 AA)**: Semantic ARIA tabs, keyboard traps, and screen-reader link descriptions.
+* **Automated Single-File Bundler**: Generate an offline standalone HTML distribution with one command.
+
+---
+
+## Developer Workflows
+
+```bash
+# Run automated data integrity and link parity audit
+npm test
+# or: npm run audit
+
+# Compile single-file standalone offline preview
+npm run build
+```
 
 ---
 
@@ -54,11 +69,16 @@ This project provides high school and college students, educators, and independe
 
 ```text
 GreatBooks/
-├── index.html                        # Semantic HTML layout with email access gate
+├── index.html                        # Production HTML layout with accessible ARIA landmarks
 ├── css/
-│   └── styles.css                    # Typography (Cinzel / Inter) and responsive card layout
+│   └── styles.css                    # Production stylesheet with typography & responsive grid
 ├── js/
-│   ├── data.js                       # 4-year curriculum database with verified URLs
-│   └── app.js                        # State management, search indexing, and UI controller
+│   ├── data.js                       # 4-year curriculum database with verified, distinct URLs
+│   └── app.js                        # State manager, URL router, search index, and UI controller
+├── scripts/
+│   ├── audit-data.js                 # Data integrity and duplicate URL validation test suite
+│   └── build-standalone.js           # Automated compiler generating standalone preview bundle
 ├── GreatBooks_Standalone_Preview.html # Single-file bundled preview for offline reading
+├── package.json                      # Build & audit scripts
 └── README.md
+```

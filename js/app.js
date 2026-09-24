@@ -1,4 +1,21 @@
-// Helper for storage access (safe against restricted sandbox/file:// contexts)
+/**
+ * Great Books Open Audio Directory - Application Logic
+ * Implements URL query routing, cross-grade global search, debounced input,
+ * modal dialog accessibility, Socratic seminar guides, and responsive rendering.
+ */
+
+// Defensive HTML Escaping
+function escapeHTML(str) {
+    if (!str) return "";
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// Helper for storage access (safe against sandboxed iframe/file:// contexts)
 function getSavedEmail() {
     try {
         return localStorage.getItem("greatbooks_user_email") || "";
@@ -24,10 +41,25 @@ function clearSavedEmail() {
     }
 }
 
+// Read Initial URL Query Parameters
+function getInitialParams() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const gradeParam = parseInt(params.get("grade"), 10);
+        const validGrade = [9, 10, 11, 12].includes(gradeParam) ? gradeParam : 9;
+        const queryParam = params.get("q") || "";
+        return { grade: validGrade, query: queryParam };
+    } catch (err) {
+        return { grade: 9, query: "" };
+    }
+}
+
+const initialParams = getInitialParams();
+
 // Application State
 const state = {
-    currentGrade: 9,
-    searchQuery: "",
+    currentGrade: initialParams.grade,
+    searchQuery: initialParams.query.toLowerCase().trim(),
     userEmail: getSavedEmail()
 };
 
@@ -48,15 +80,58 @@ const gradeDesc = document.getElementById("gradeDesc");
 const bookGrid = document.getElementById("bookGrid");
 const noResults = document.getElementById("noResults");
 const resetSearchBtn = document.getElementById("resetSearchBtn");
+const crossSearchNotice = document.getElementById("crossSearchNotice");
+const crossSearchText = document.getElementById("crossSearchText");
+const crossSearchChips = document.getElementById("crossSearchChips");
+
+let debounceTimer = null;
 
 // Initialize Application
 function init() {
     setupEmailGate();
     setupEventListeners();
-    render();
+    setupURLSync();
+
+    if (searchInput && state.searchQuery) {
+        searchInput.value = initialParams.query;
+    }
+
+    setGrade(state.currentGrade, false);
 }
 
-// Email Gate Logic
+// URL State Syncing
+function updateURL() {
+    try {
+        const url = new URL(window.location.href);
+        if (state.currentGrade !== 9) {
+            url.searchParams.set("grade", state.currentGrade.toString());
+        } else {
+            url.searchParams.delete("grade");
+        }
+
+        if (state.searchQuery) {
+            url.searchParams.set("q", state.searchQuery);
+        } else {
+            url.searchParams.delete("q");
+        }
+
+        window.history.replaceState({}, "", url.toString());
+    } catch (err) {
+        // Fallback for isolated contexts
+    }
+}
+
+function setupURLSync() {
+    window.addEventListener("popstate", () => {
+        const params = getInitialParams();
+        state.currentGrade = params.grade;
+        state.searchQuery = params.query.toLowerCase().trim();
+        if (searchInput) searchInput.value = params.query;
+        setGrade(state.currentGrade, false);
+    });
+}
+
+// Email Gate & Modal Logic
 function setupEmailGate() {
     if (state.userEmail) {
         unlockDirectory(state.userEmail);
@@ -75,7 +150,6 @@ function setupEmailGate() {
                 state.userEmail = email;
                 unlockDirectory(email);
             } else if (!email) {
-                // If empty submit, treat as guest preview
                 unlockDirectory("Guest Preview");
             } else {
                 if (emailError) emailError.classList.remove("hidden");
@@ -95,8 +169,16 @@ function setupEmailGate() {
             state.userEmail = "";
             if (visitorEmailInput) visitorEmailInput.value = "";
             lockDirectory();
+            if (visitorEmailInput) visitorEmailInput.focus();
         });
     }
+
+    // Modal Keyboard Navigation (Escape Key)
+    window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && emailGateModal && !emailGateModal.classList.contains("hidden")) {
+            unlockDirectory("Guest Preview");
+        }
+    });
 }
 
 function validateEmail(email) {
@@ -106,18 +188,19 @@ function validateEmail(email) {
 
 function unlockDirectory(email) {
     if (emailGateModal) {
-        emailGateModal.style.display = "none";
         emailGateModal.classList.add("hidden", "opacity-0", "pointer-events-none");
     }
     if (userAccessBadge && displayUserEmail) {
         displayUserEmail.textContent = email;
         userAccessBadge.classList.remove("hidden");
     }
+    if (searchInput) {
+        searchInput.focus();
+    }
 }
 
 function lockDirectory() {
     if (emailGateModal) {
-        emailGateModal.style.display = "flex";
         emailGateModal.classList.remove("hidden", "opacity-0", "pointer-events-none");
     }
     if (userAccessBadge) {
@@ -130,14 +213,18 @@ function setupEventListeners() {
     gradeTabs.forEach(tab => {
         tab.addEventListener("click", () => {
             const grade = parseInt(tab.getAttribute("data-grade"), 10);
-            setGrade(grade);
+            setGrade(grade, true);
         });
     });
 
     if (searchInput) {
         searchInput.addEventListener("input", (e) => {
-            state.searchQuery = e.target.value.trim().toLowerCase();
-            render();
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(() => {
+                state.searchQuery = e.target.value.trim().toLowerCase();
+                updateURL();
+                render();
+            }, 180);
         });
     }
 
@@ -145,45 +232,103 @@ function setupEventListeners() {
         resetSearchBtn.addEventListener("click", () => {
             if (searchInput) searchInput.value = "";
             state.searchQuery = "";
+            updateURL();
             render();
+            if (searchInput) searchInput.focus();
         });
     }
 }
 
-function setGrade(grade) {
+function setGrade(grade, shouldUpdateURL = true) {
     state.currentGrade = grade;
 
     gradeTabs.forEach(tab => {
         const tabGrade = parseInt(tab.getAttribute("data-grade"), 10);
-        if (tabGrade === grade) {
-            tab.className = "grade-tab px-4 py-2 text-sm font-semibold rounded-lg transition bg-amber-800 text-white shadow-sm";
-        } else {
-            tab.className = "grade-tab px-4 py-2 text-sm font-semibold rounded-lg transition bg-stone-200 text-stone-700 hover:bg-stone-300";
-        }
+        const isActive = tabGrade === grade;
+        tab.classList.toggle("active", isActive);
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
     });
+
+    if (shouldUpdateURL) {
+        updateURL();
+    }
 
     render();
 }
 
+function matchesQuery(book, query) {
+    if (!query) return true;
+    const inQuestions = book.socraticQuestions
+        ? book.socraticQuestions.some(q => q.toLowerCase().includes(query))
+        : false;
+
+    return (
+        book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query) ||
+        book.desc.toLowerCase().includes(query) ||
+        book.week.toLowerCase().includes(query) ||
+        (book.translator && book.translator.toLowerCase().includes(query)) ||
+        (book.citationRef && book.citationRef.toLowerCase().includes(query)) ||
+        (book.translationNotes && book.translationNotes.toLowerCase().includes(query)) ||
+        inQuestions ||
+        (book.audio && book.audio.readerType && book.audio.readerType.toLowerCase().includes(query))
+    );
+}
+
+// Cross-Grade Global Search Helper
+function getCrossGradeMatches(query) {
+    if (!query || typeof curriculumData === "undefined") return {};
+
+    const matches = {};
+    for (const g of ["9", "10", "11", "12"]) {
+        const gNum = parseInt(g, 10);
+        if (gNum === state.currentGrade) continue;
+
+        const count = (curriculumData[g]?.books || []).filter(b => matchesQuery(b, query)).length;
+        if (count > 0) {
+            matches[gNum] = count;
+        }
+    }
+    return matches;
+}
+
 function render() {
+    if (typeof curriculumData === "undefined") return;
+
     const currentData = curriculumData[state.currentGrade];
     if (!currentData) return;
 
     if (gradeTitle) gradeTitle.textContent = currentData.title;
     if (gradeDesc) gradeDesc.textContent = currentData.desc;
 
-    const filteredBooks = currentData.books.filter(book => {
-        if (!state.searchQuery) return true;
-        const query = state.searchQuery;
-        return (
-            book.title.toLowerCase().includes(query) ||
-            book.author.toLowerCase().includes(query) ||
-            book.desc.toLowerCase().includes(query) ||
-            book.week.toLowerCase().includes(query) ||
-            (book.translator && book.translator.toLowerCase().includes(query)) ||
-            (book.audio && book.audio.readerType && book.audio.readerType.toLowerCase().includes(query))
-        );
-    });
+    const filteredBooks = currentData.books.filter(book => matchesQuery(book, state.searchQuery));
+
+    // Handle Cross-Grade Search Results Notice
+    const otherGradeMatches = getCrossGradeMatches(state.searchQuery);
+    const otherGrades = Object.keys(otherGradeMatches);
+
+    if (crossSearchNotice && crossSearchText && crossSearchChips) {
+        if (state.searchQuery && otherGrades.length > 0) {
+            crossSearchText.textContent = `Also found matching works in:`;
+            crossSearchChips.innerHTML = "";
+
+            otherGrades.forEach(g => {
+                const count = otherGradeMatches[g];
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "search-grade-chip";
+                const gradeLabel = g === "9" ? "9th (Greeks)" : g === "10" ? "10th (Rome)" : g === "11" ? "11th (Middle Ages)" : "12th (Moderns)";
+                chip.textContent = `${gradeLabel}: ${count} result${count > 1 ? "s" : ""}`;
+                chip.setAttribute("aria-label", `Switch to Grade ${g} to view ${count} matching readings`);
+                chip.addEventListener("click", () => setGrade(parseInt(g, 10), true));
+                crossSearchChips.appendChild(chip);
+            });
+
+            crossSearchNotice.classList.remove("hidden");
+        } else {
+            crossSearchNotice.classList.add("hidden");
+        }
+    }
 
     if (!bookGrid) return;
     bookGrid.innerHTML = "";
@@ -203,68 +348,110 @@ function render() {
 }
 
 function createBookCard(book) {
-    const card = document.createElement("div");
-    card.className = "book-card bg-white rounded-xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between hover:border-amber-700/40 transition";
+    const card = document.createElement("article");
+    card.className = "book-card";
 
     const isFullWork = book.scope && book.scope.toLowerCase().includes("full");
-    const scopeBadgeClass = isFullWork 
-        ? "bg-emerald-50 text-emerald-800 border-emerald-200" 
-        : "bg-amber-50 text-amber-900 border-amber-200";
+    const scopeClass = isFullWork ? "scope-badge-full" : "scope-badge-selected";
+    const bookTitleEscaped = escapeHTML(book.title);
+    const bookAuthorEscaped = escapeHTML(book.author);
+
+    const socraticQuestionsHtml = (book.socraticQuestions && book.socraticQuestions.length > 0)
+        ? `<div class="socratic-questions-block">
+             <h4 class="socratic-subhead">🏛️ Socratic Seminar Prompts</h4>
+             <ul class="socratic-list">
+               ${book.socraticQuestions.map(q => `<li>${escapeHTML(q)}</li>`).join("")}
+             </ul>
+           </div>`
+        : "";
+
+    const citationHtml = book.citationRef
+        ? `<div class="citation-block">
+             <span class="citation-label">📍 Key Citations:</span>
+             <span class="citation-value">${escapeHTML(book.citationRef)}</span>
+           </div>`
+        : "";
+
+    const translationNotesHtml = book.translationNotes
+        ? `<div class="translation-notes-block">
+             <span class="translation-notes-label">💡 Translation & Diction:</span>
+             <p class="translation-notes-text">${escapeHTML(book.translationNotes)}</p>
+           </div>`
+        : "";
+
+    const hasGuide = book.citationRef || (book.socraticQuestions && book.socraticQuestions.length > 0) || book.translationNotes;
 
     card.innerHTML = `
         <div>
             <!-- Header Row: Week, Semester, Scope -->
-            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium mb-3">
-                <div class="flex items-center gap-2">
-                    <span class="font-bold text-amber-900 uppercase tracking-wider">${book.week}</span>
-                    <span class="text-stone-400">•</span>
-                    <span class="text-stone-500">${book.semester}</span>
+            <div class="card-header-row">
+                <div class="card-meta-group">
+                    <span class="card-week">${escapeHTML(book.week)}</span>
+                    <span class="card-dot" aria-hidden="true">•</span>
+                    <span class="card-semester">${escapeHTML(book.semester)}</span>
                 </div>
-                <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${scopeBadgeClass}">
-                    ${book.scope || "Curriculum Reading"}
+                <span class="scope-badge ${scopeClass}">
+                    ${escapeHTML(book.scope || "Curriculum Reading")}
                 </span>
             </div>
 
             <!-- Author & Title -->
-            <div class="mb-3">
-                <p class="text-xs uppercase tracking-wider font-semibold text-stone-500">${book.author}</p>
-                <h3 class="text-xl font-bold text-stone-900 serif-font mt-0.5 leading-snug">${book.title}</h3>
+            <div>
+                <p class="card-author">${bookAuthorEscaped}</p>
+                <h3 class="card-title serif-font">${bookTitleEscaped}</h3>
             </div>
 
-            <!-- Verification Badges: Translator & Audio Reader -->
-            <div class="flex flex-col gap-1.5 mb-4 p-3 bg-stone-50 rounded-lg border border-stone-100 text-xs">
+            <!-- Specs: Translator & Audio Reader -->
+            <div class="card-specs">
                 ${book.translator ? `
-                <div class="flex items-start gap-2 text-stone-700">
-                    <span class="font-semibold text-stone-900 shrink-0">✍️ Translator:</span>
-                    <span class="text-stone-600">${book.translator}</span>
+                <div class="spec-row">
+                    <span class="spec-label" aria-hidden="true">✍️</span>
+                    <span class="spec-label">Translator:</span>
+                    <span class="spec-value">${escapeHTML(book.translator)}</span>
                 </div>` : ""}
                 ${book.audio && book.audio.readerType ? `
-                <div class="flex items-start gap-2 text-stone-700">
-                    <span class="font-semibold text-stone-900 shrink-0">🎙️ Recording:</span>
-                    <span class="text-stone-600">${book.audio.readerType}</span>
+                <div class="spec-row">
+                    <span class="spec-label" aria-hidden="true">🎙️</span>
+                    <span class="spec-label">Recording:</span>
+                    <span class="spec-value">${escapeHTML(book.audio.readerType)}</span>
                 </div>` : ""}
             </div>
 
             <!-- Description -->
-            <p class="text-stone-600 text-sm mb-6 leading-relaxed">${book.desc}</p>
+            <p class="card-desc">${escapeHTML(book.desc)}</p>
+
+            ${hasGuide ? `
+            <details class="socratic-guide">
+                <summary class="socratic-summary">
+                    <span>🏛️ Socratic Seminar Guide & Citations</span>
+                </summary>
+                <div class="socratic-content">
+                    ${citationHtml}
+                    ${socraticQuestionsHtml}
+                    ${translationNotesHtml}
+                </div>
+            </details>` : ""}
         </div>
 
         <!-- Action Links: Direct YouTube Play, Direct Archive.org Stream/Download, Gutenberg Text -->
-        <div class="flex flex-wrap gap-2 pt-4 border-t border-stone-100 text-xs font-semibold">
+        <div class="card-actions">
             ${book.audio && book.audio.youtubeUrl ? `
-                <a href="${book.audio.youtubeUrl}" target="_blank" rel="noopener noreferrer" 
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-red-50 text-red-900 hover:bg-red-100 border border-red-200 transition">
-                    ▶️ Play on YouTube
+                <a href="${escapeHTML(book.audio.youtubeUrl)}" target="_blank" rel="noopener noreferrer" 
+                   class="action-link action-link-yt"
+                   aria-label="Listen to ${bookTitleEscaped} by ${bookAuthorEscaped} on YouTube (opens in new tab)">
+                    <span aria-hidden="true">▶️</span> Play on YouTube
                 </a>` : ""}
             ${book.audio && book.audio.archiveUrl ? `
-                <a href="${book.audio.archiveUrl}" target="_blank" rel="noopener noreferrer" 
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-amber-50 text-amber-950 hover:bg-amber-100 border border-amber-200 transition">
-                    🎧 Archive.org Stream & MP3
+                <a href="${escapeHTML(book.audio.archiveUrl)}" target="_blank" rel="noopener noreferrer" 
+                   class="action-link action-link-archive"
+                   aria-label="Stream and download audio for ${bookTitleEscaped} on Internet Archive (opens in new tab)">
+                    <span aria-hidden="true">🎧</span> Archive.org Stream & MP3
                 </a>` : ""}
             ${book.textUrl ? `
-                <a href="${book.textUrl}" target="_blank" rel="noopener noreferrer" 
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-stone-100 text-stone-800 hover:bg-stone-200 transition">
-                    📖 Read Matching Text
+                <a href="${escapeHTML(book.textUrl)}" target="_blank" rel="noopener noreferrer" 
+                   class="action-link action-link-text"
+                   aria-label="Read matching text for ${bookTitleEscaped} on Project Gutenberg (opens in new tab)">
+                    <span aria-hidden="true">📖</span> Read Matching Text
                 </a>` : ""}
         </div>
     `;

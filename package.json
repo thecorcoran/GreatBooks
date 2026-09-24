@@ -1,0 +1,21 @@
+{
+  "name": "great-books-audio-directory",
+  "version": "1.1.0",
+  "description": "Interactive curated web directory of the 4-year classical Great Books sequence with synchronized open-source audiobooks and texts.",
+  "main": "js/app.js",
+  "scripts": {
+    "audit": "node scripts/audit-data.js",
+    "build": "node scripts/build-standalone.js",
+    "test": "node scripts/audit-data.js"
+  },
+  "keywords": [
+    "great-books",
+    "classical-education",
+    "audiobooks",
+    "public-domain",
+    "librivox",
+    "gutenberg"
+  ],
+  "author": "Great Books Open Audio Initiative",
+  "license": "MIT"
+}

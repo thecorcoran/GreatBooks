@@ -4,122 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Great Books Open Audio Directory</title>
-    <!-- Fonts & Tailwind -->
+    <meta name="description" content="Curated 4-year classical Great Books sequence with synchronized open-source audiobooks and public domain texts.">
+    
+    <!-- Preconnect & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Production CSS -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-stone-50 text-stone-900 min-h-screen flex flex-col relative">
+<body>
 
-    <!-- Email Gate Modal Overlay -->
-    <div id="emailGateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/80 backdrop-blur-sm transition-opacity duration-300">
-        <div class="bg-white rounded-2xl border border-stone-200 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-700 via-amber-800 to-amber-900"></div>
+    <!-- Email Gate / Study Guild Modal Overlay -->
+    <div id="emailGateModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+        <div class="modal-content">
+            <div class="modal-top-accent"></div>
             
-            <div class="w-12 h-12 bg-amber-100 text-amber-900 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
+            <div class="modal-icon-badge" aria-hidden="true">
                 🏛️
             </div>
 
-            <h2 class="text-2xl font-bold text-stone-900 serif-font mb-2">Welcome to the Directory</h2>
-            <p class="text-sm text-stone-600 mb-6 leading-relaxed">
-                Enter your email address below for full access to the curated 4-year Great Books audio and text library.
+            <h2 id="modalTitle" class="modal-title serif-font">Welcome to the Directory</h2>
+            <p id="modalDesc" class="modal-desc">
+                Enter your email below for full access to the curated 4-year Great Books audio and text library.
             </p>
 
-            <form id="emailGateForm" class="flex flex-col gap-3">
-                <div class="text-left">
-                    <label for="visitorEmail" class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1">Email Address</label>
-                    <input type="email" id="visitorEmail" placeholder="you@example.com"
-                        class="w-full px-4 py-2.5 rounded-lg border border-stone-300 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-700 focus:border-amber-700 text-sm transition">
-                    <p id="emailError" class="text-xs text-red-600 mt-1 hidden">Please enter a valid email address (or click 'Preview as Guest').</p>
+            <form id="emailGateForm" class="modal-form">
+                <div class="form-group">
+                    <label for="visitorEmail" class="form-label">Email Address</label>
+                    <input type="email" id="visitorEmail" placeholder="you@example.com" class="form-input" autocomplete="email">
+                    <p id="emailError" class="form-error hidden">Please enter a valid email address (or click 'Preview as Guest').</p>
                 </div>
 
-                <button type="submit" id="submitEmailBtn"
-                    class="w-full py-2.5 px-4 bg-amber-800 hover:bg-amber-900 text-white font-semibold rounded-lg shadow-sm transition text-sm flex items-center justify-center gap-2">
+                <button type="submit" id="submitEmailBtn" class="btn-primary">
                     <span>Unlock Library Access</span>
-                    <span>→</span>
+                    <span aria-hidden="true">→</span>
                 </button>
 
-                <button type="button" id="skipGateBtn"
-                    class="w-full py-2 px-4 bg-stone-100 hover:bg-stone-200 text-stone-700 font-medium rounded-lg transition text-xs">
+                <button type="button" id="skipGateBtn" class="btn-secondary">
                     Preview as Guest (Skip for Now)
                 </button>
             </form>
 
-            <p class="text-[11px] text-stone-400 mt-4">
+            <p class="modal-privacy">
                 We respect your privacy. Used solely to deliver study directory updates.
             </p>
         </div>
     </div>
 
     <!-- Header -->
-    <header class="bg-stone-900 text-stone-100 border-b-4 border-amber-700 shadow-md">
-        <div class="max-w-6xl mx-auto px-4 py-8 text-center sm:text-left sm:flex sm:justify-between sm:items-center">
+    <header class="site-header">
+        <div class="container header-content">
             <div>
-                <h1 class="text-3xl sm:text-4xl font-bold tracking-wide text-amber-100">Great Books Audio Directory</h1>
-                <p class="mt-1 text-sm sm:text-base text-stone-300">Curated canonical sequence with open-source audio and texts</p>
+                <h1 class="header-title">Great Books Audio Directory</h1>
+                <p class="header-sub">Curated canonical sequence with open-source audio and texts</p>
             </div>
-            <div class="mt-4 sm:mt-0 flex flex-col sm:items-end gap-2">
-                <span class="inline-block bg-amber-900/60 border border-amber-600/40 text-amber-200 text-xs px-3 py-1.5 rounded-full uppercase tracking-wider font-semibold">
+            <div class="header-badges">
+                <span class="edition-badge">
                     Public Domain Edition
                 </span>
-                <div id="userAccessBadge" class="hidden text-xs text-stone-400">
-                    Access granted: <span id="displayUserEmail" class="text-amber-300 font-medium"></span>
-                    <button id="changeEmailBtn" class="underline hover:text-stone-200 ml-1.5 text-[11px]">Change</button>
+                <div id="userAccessBadge" class="user-access-badge hidden">
+                    Access granted: <span id="displayUserEmail" class="user-email-display"></span>
+                    <button id="changeEmailBtn" class="change-email-btn" aria-label="Change email or lock directory">Change</button>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+    <main class="container main-content">
 
         <!-- Controls: Search & Grade Tabs -->
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-            <div class="relative w-full md:w-80">
-                <input type="text" id="searchInput" placeholder="Search author, title, translator..." 
-                    class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-stone-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-700 focus:border-amber-700 text-sm shadow-sm transition">
-                <svg class="w-5 h-5 text-stone-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="controls-bar">
+            <div class="search-wrapper">
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
+                <input type="search" id="searchInput" placeholder="Search author, title, translator..." aria-label="Search curriculum by author, title, or translator" class="search-input">
             </div>
 
             <!-- Grade Tabs -->
-            <div class="flex flex-wrap gap-2" id="gradeTabs">
-                <button data-grade="9" class="grade-tab px-4 py-2 text-sm font-semibold rounded-lg transition bg-amber-800 text-white shadow-sm">
+            <div class="tabs-container" id="gradeTabs" role="tablist" aria-label="Curriculum Grade Levels">
+                <button type="button" role="tab" data-grade="9" aria-selected="true" aria-controls="bookGrid" class="grade-tab active">
                     9th: Ancient Greeks
                 </button>
-                <button data-grade="10" class="grade-tab px-4 py-2 text-sm font-semibold rounded-lg transition bg-stone-200 text-stone-700 hover:bg-stone-300">
+                <button type="button" role="tab" data-grade="10" aria-selected="false" aria-controls="bookGrid" class="grade-tab">
                     10th: Rome & Early Church
                 </button>
-                <button data-grade="11" class="grade-tab px-4 py-2 text-sm font-semibold rounded-lg transition bg-stone-200 text-stone-700 hover:bg-stone-300">
+                <button type="button" role="tab" data-grade="11" aria-selected="false" aria-controls="bookGrid" class="grade-tab">
                     11th: Middle Ages & Ren.
                 </button>
-                <button data-grade="12" class="grade-tab px-4 py-2 text-sm font-semibold rounded-lg transition bg-stone-200 text-stone-700 hover:bg-stone-300">
+                <button type="button" role="tab" data-grade="12" aria-selected="false" aria-controls="bookGrid" class="grade-tab">
                     12th: Enlightenment & Moderns
                 </button>
             </div>
         </div>
 
+        <!-- Cross-Grade Search Notice -->
+        <div id="crossSearchNotice" class="cross-search-notice hidden" role="status" aria-live="polite">
+            <span id="crossSearchText"></span>
+            <div id="crossSearchChips" class="cross-search-chips"></div>
+        </div>
+
         <!-- Grade Summary Banner -->
-        <div id="gradeBanner" class="bg-amber-50 border-l-4 border-amber-800 p-4 rounded-r-lg mb-6 shadow-sm">
-            <h2 id="gradeTitle" class="text-xl font-bold text-amber-950"></h2>
-            <p id="gradeDesc" class="text-stone-700 text-sm mt-1"></p>
+        <div id="gradeBanner" class="grade-banner">
+            <h2 id="gradeTitle" class="grade-banner-title"></h2>
+            <p id="gradeDesc" class="grade-banner-desc"></p>
         </div>
 
         <!-- Book Cards Grid -->
-        <div id="bookGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        <div id="bookGrid" class="book-grid" role="region" aria-label="Curriculum Book List"></div>
 
         <!-- Empty Results Message -->
-        <div id="noResults" class="hidden text-center py-16">
-            <p class="text-lg text-stone-500 font-medium">No readings matched your search query.</p>
-            <button id="resetSearchBtn" class="mt-3 text-sm text-amber-800 hover:underline font-semibold">Clear Search</button>
+        <div id="noResults" class="no-results hidden" role="status">
+            <p class="no-results-text">No readings matched your search query in this grade.</p>
+            <button id="resetSearchBtn" class="reset-search-btn">Clear Search</button>
         </div>
 
     </main>
 
     <!-- Footer -->
-    <footer class="bg-stone-900 text-stone-400 py-6 border-t border-stone-800 text-center text-xs">
-        <div class="max-w-6xl mx-auto px-4">
+    <footer class="site-footer">
+        <div class="container">
             <p>Non-commercial Great Books directory. Public domain audio and texts provided via LibriVox, Internet Archive, and Project Gutenberg.</p>
         </div>
     </footer>
