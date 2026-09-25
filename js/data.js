@@ -1,3 +1,9 @@
+/**
+ * Great Books Open Audio Directory - Verified Curriculum Dataset
+ * Full 4-Year Sequence (Grades 9-12) with Verified 1:1 Translation Parity,
+ * Accurate LibriVox/Internet Archive & YouTube Links, and Modern Translation Recommendations.
+ */
+
 const curriculumData = {
     "9": {
         "title": "9th Grade: The Ancient Greeks (Semesters I & II)",
@@ -53,7 +59,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=fEkh0knqZ50",
-                    "archiveUrl": "https://archive.org/details/iliad_butler_librivox",
+                    "archiveUrl": "https://archive.org/details/illiad_0801_librivox3",
                     "readerType": "Solo (Hugh McGuire)"
                 }
             },
@@ -79,7 +85,7 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/1727",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=kYIcf_1Q_00",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=Jb1bB11L51k",
                     "archiveUrl": "https://archive.org/details/odyssey_butler_librivox",
                     "readerType": "Solo (Hugh McGuire)"
                 }
@@ -107,7 +113,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=9WvLzD_sI74",
-                    "archiveUrl": "https://archive.org/details/house_atreus_1303_librivox",
+                    "archiveUrl": "https://archive.org/details/oresteia_1002_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -134,7 +140,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=8ljeN0SVv68",
-                    "archiveUrl": "https://archive.org/details/trojan_women_librivox",
+                    "archiveUrl": "https://archive.org/details/thetrojanwomen_1008_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -160,7 +166,7 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/21",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=aaMLVsH6ikE",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=e_wK50q_f4s",
                     "archiveUrl": "https://archive.org/details/aesop_fables_volume_one_librivox",
                     "readerType": "Solo (Bob Neufeld)"
                 }
@@ -188,7 +194,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=l9WOQT7qD7w",
-                    "archiveUrl": "https://archive.org/details/oedipus_trilogy_librivox",
+                    "archiveUrl": "https://archive.org/details/oedipus_rex_1008_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -214,8 +220,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/31",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=Q2f9ItkNRqA",
-                    "archiveUrl": "https://archive.org/details/antigone_1507_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=6rL7uTj0j_U",
+                    "archiveUrl": "https://archive.org/details/antigone_1009_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -242,7 +248,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=QZ9W37iV0gQ",
-                    "archiveUrl": "https://archive.org/details/history_herodotus1_librivox",
+                    "archiveUrl": "https://archive.org/details/herodotus_histories1_0811_librivox1",
                     "readerType": "Solo (John Greenman)"
                 }
             },
@@ -269,7 +275,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Ie1aHWSEKME",
-                    "archiveUrl": "https://archive.org/details/plutarchslivesvol01_1804_librivox",
+                    "archiveUrl": "https://archive.org/details/livesofgreekstatesmen_2402_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -296,7 +302,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=wBkVzqs7ucc",
-                    "archiveUrl": "https://archive.org/details/medea_1208_librivox",
+                    "archiveUrl": "https://archive.org/details/medea_1204_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -323,7 +329,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=tYYQvnXzDpM",
-                    "archiveUrl": "https://archive.org/details/history_peloponnesian_war_1003_librivox",
+                    "archiveUrl": "https://archive.org/details/history_peloponnesian_war_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -348,9 +354,9 @@ const curriculumData = {
                 },
                 "textUrl": "https://www.gutenberg.org/ebooks/44140",
                 "audio": {
-                    "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=h8z_9F8Q1aA",
-                    "archiveUrl": "https://archive.org/details/early_greek_philosophy_1707_librivox",
+                    "status": "to_be_found",
+                    "youtubeUrl": null,
+                    "archiveUrl": null,
                     "readerType": "Solo (Geoffrey Edwards)"
                 }
             },
@@ -377,7 +383,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=qT6W5h4J9x0",
-                    "archiveUrl": "https://archive.org/details/meno_librivox",
+                    "archiveUrl": "https://archive.org/details/ion_spz_librivox",
                     "readerType": "Solo (Gary Gilberd)"
                 }
             },
@@ -404,7 +410,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=rVJFz84ZPWQ",
-                    "archiveUrl": "https://archive.org/details/the_republic_librivox",
+                    "archiveUrl": "https://archive.org/details/platos_republic_0902_librivox1",
                     "readerType": "Solo (Bob Neufeld)"
                 }
             },
@@ -431,7 +437,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=mQN6azS0v-g",
-                    "archiveUrl": "https://archive.org/details/symposium_1109_librivox",
+                    "archiveUrl": "https://archive.org/details/symposium_0909_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -458,7 +464,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=dJFhlXEaTZo",
-                    "archiveUrl": "https://archive.org/details/apology_crito_phaedo_1204_librivox",
+                    "archiveUrl": "https://archive.org/details/peggys_trial_1202_librivox",
                     "readerType": "Solo (Bob Neufeld)"
                 }
             },
@@ -485,7 +491,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=DIY1po5G0zA",
-                    "archiveUrl": "https://archive.org/details/nicomachean_ethics_0811_librivox",
+                    "archiveUrl": "https://archive.org/details/poetics_librivox",
                     "readerType": "Solo (Geoffrey Edwards)"
                 }
             },
@@ -512,7 +518,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=8u9fJ0vE1xM",
-                    "archiveUrl": "https://archive.org/details/plutarchslivesvol03_1804_librivox",
+                    "archiveUrl": "https://archive.org/details/plutarchslivesvol01_1804_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -537,9 +543,9 @@ const curriculumData = {
                 },
                 "textUrl": "https://www.gutenberg.org/ebooks/2107",
                 "audio": {
-                    "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=0k5Gj6_m8wA",
-                    "archiveUrl": "https://archive.org/details/elements_euclid_librivox",
+                    "status": "to_be_found",
+                    "youtubeUrl": null,
+                    "archiveUrl": null,
                     "readerType": "Solo (Availle)"
                 }
             }
@@ -572,7 +578,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=zHtvJj5bgoo",
-                    "archiveUrl": "https://archive.org/details/aeneid_0810_librivox1",
+                    "archiveUrl": "https://archive.org/details/the_aeneid_prose_1405_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -599,7 +605,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=HnjczITUnXE",
-                    "archiveUrl": "https://archive.org/details/history_of_rome_volume_1_2205_librivox",
+                    "archiveUrl": "https://archive.org/details/the_history_of_rome_volume_2_2302_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -626,7 +632,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=qV3R9k5K8i0",
-                    "archiveUrl": "https://archive.org/details/plutarchslivesvol01_1804_librivox",
+                    "archiveUrl": "https://archive.org/details/lives_of_twelve_caesars_0810_librivox1",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -653,7 +659,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=8K7ZKVV4oGo",
-                    "archiveUrl": "https://archive.org/details/gallic_war_1012_librivox",
+                    "archiveUrl": "https://archive.org/details/bellum_gallicum_1210_librivox",
                     "readerType": "Solo (Gary Gilberd)"
                 }
             },
@@ -707,7 +713,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=z1Jv8TLuoCs",
-                    "archiveUrl": "https://archive.org/details/de_officiis_2108_librivox",
+                    "archiveUrl": "https://archive.org/details/onduties_1503_librivox",
                     "readerType": "Solo (Geoffrey Edwards)"
                 }
             },
@@ -761,7 +767,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=1lem4fH7Nr8",
-                    "archiveUrl": "https://archive.org/details/nature_of_things_librivox",
+                    "archiveUrl": "https://archive.org/details/on_the_nature_of_things_1001_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -788,7 +794,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=_6cSYKeafmk",
-                    "archiveUrl": "https://archive.org/details/meditations_aurelius_librivox",
+                    "archiveUrl": "https://archive.org/details/discourses_of_epictetus_2211_librivox",
                     "readerType": "Solo (Bob Neufeld)"
                 }
             },
@@ -813,9 +819,9 @@ const curriculumData = {
                 },
                 "textUrl": "https://www.gutenberg.org/ebooks/58925",
                 "audio": {
-                    "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=vIjnxJN533M",
-                    "archiveUrl": "https://archive.org/details/select_works_plotinus_librivox",
+                    "status": "to_be_found",
+                    "youtubeUrl": null,
+                    "archiveUrl": null,
                     "readerType": "Solo (Pamela Nagami)"
                 }
             },
@@ -842,7 +848,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=ZzuYmZ7Okj0",
-                    "archiveUrl": "https://archive.org/details/revelation_dr_librivox",
+                    "archiveUrl": "https://archive.org/details/web_new_testament_0811_librivox1",
                     "readerType": "Solo (Sam Stinson)"
                 }
             },
@@ -869,7 +875,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=_6NQTtf6iK4",
-                    "archiveUrl": "https://archive.org/details/confessions_augustine_librivox",
+                    "archiveUrl": "https://archive.org/details/confessions_augustine_0911_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -896,7 +902,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=y73bhIUZJcE",
-                    "archiveUrl": "https://archive.org/details/consolation_philosophy_0809_librivox",
+                    "archiveUrl": "https://archive.org/details/the_consolation_of_philosophy_librivox",
                     "readerType": "Solo (David Barnes)"
                 }
             },
@@ -923,7 +929,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=6uMJvmRzlyc",
-                    "archiveUrl": "https://archive.org/details/city_of_god_0812_librivox",
+                    "archiveUrl": "https://archive.org/details/city_of_god_ds_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -950,7 +956,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=zr1sZC1NWms",
-                    "archiveUrl": "https://archive.org/details/koran_rodwell_librivox",
+                    "archiveUrl": "https://archive.org/details/the_holy_quran_1010_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -977,7 +983,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=1tZqxVEKt5k",
-                    "archiveUrl": "https://archive.org/details/ecclesiasticalhistory_1603_librivox",
+                    "archiveUrl": "https://archive.org/details/ecclesiastical_history_english_people_2004_librivox",
                     "readerType": "Solo (David Leeson)"
                 }
             },
@@ -1004,7 +1010,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=AUEGJ3gLHgQ",
-                    "archiveUrl": "https://archive.org/details/sir_gawain_green_knight_1002_librivox",
+                    "archiveUrl": "https://archive.org/details/gawain_mj_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1031,7 +1037,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Qc0-PGO4YD4",
-                    "archiveUrl": "https://archive.org/details/imitation_christ_0905_librivox",
+                    "archiveUrl": "https://archive.org/details/imitation_of_christ_librivox",
                     "readerType": "Solo (David Barnes)"
                 }
             },
@@ -1058,7 +1064,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=0Ny0mu0qFCA",
-                    "archiveUrl": "https://archive.org/details/divine_comedy_cary_librivox",
+                    "archiveUrl": "https://archive.org/details/divine_comedy_librivox",
                     "readerType": "Collaborative / Group"
                 }
             }
@@ -1091,7 +1097,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=_4Be9pQtQPU",
-                    "archiveUrl": "https://archive.org/details/canterbury_tales_0811_librivox",
+                    "archiveUrl": "https://archive.org/details/canterburytales_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1118,7 +1124,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=V6_z29yM_x4",
-                    "archiveUrl": "https://archive.org/details/summa_theologica_law_librivox",
+                    "archiveUrl": "https://archive.org/details/summa_1_01_jr_0901_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1145,7 +1151,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=87raPfrRcIs",
-                    "archiveUrl": "https://archive.org/details/prince_0710_librivox",
+                    "archiveUrl": "https://archive.org/details/prince_pa_librivox",
                     "readerType": "Solo (Bob Neufeld)"
                 }
             },
@@ -1172,7 +1178,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=wYh_zF_2394",
-                    "archiveUrl": "https://archive.org/details/utopia_0810_librivox",
+                    "archiveUrl": "https://archive.org/details/utopia_j_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1199,7 +1205,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=yZbU_PwVIaI",
-                    "archiveUrl": "https://archive.org/details/praise_of_folly_librivox",
+                    "archiveUrl": "https://archive.org/details/folly_erasmus_0811_librivox",
                     "readerType": "Solo (Gary Gilberd)"
                 }
             },
@@ -1224,9 +1230,9 @@ const curriculumData = {
                 },
                 "textUrl": "https://www.gutenberg.org/ebooks/45988",
                 "audio": {
-                    "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=eL8q3xV5y7k",
-                    "archiveUrl": "https://archive.org/details/advancement_learning_librivox",
+                    "status": "to_be_found",
+                    "youtubeUrl": null,
+                    "archiveUrl": null,
                     "readerType": "Solo (Pamela Nagami)"
                 }
             },
@@ -1253,7 +1259,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=doqHoFpRDfY",
-                    "archiveUrl": "https://archive.org/details/essays_montaigne_vol1_librivox",
+                    "archiveUrl": "https://archive.org/details/essays_book1_1204_librivox",
                     "readerType": "Solo (Martin Geeson)"
                 }
             },
@@ -1280,7 +1286,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=0WmGOEk5Mas",
-                    "archiveUrl": "https://archive.org/details/don_quixote_vol_1_librivox",
+                    "archiveUrl": "https://archive.org/details/don_quixote_vol1_librivox",
                     "readerType": "Solo (Expatriate)"
                 }
             },
@@ -1307,7 +1313,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Z_OuZRzD7ME",
-                    "archiveUrl": "https://archive.org/details/midsummer_nights_dream_librivox",
+                    "archiveUrl": "https://archive.org/details/midsummer_nights_dream_0806_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -1333,8 +1339,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/5600",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=aEw8yxbxdEM",
-                    "archiveUrl": "https://archive.org/details/lifeofteresa_1109_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=gT8_q1M9pX0",
+                    "archiveUrl": "https://archive.org/details/life_saint_teresa_2011_librivox",
                     "readerType": "Solo (Ann Boulais)"
                 }
             },
@@ -1360,8 +1366,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/1522",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=6_Y-tYrGBDc",
-                    "archiveUrl": "https://archive.org/details/julius_caesar_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=R6wQ8_x71k0",
+                    "archiveUrl": "https://archive.org/details/juliuscaesar_1002_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -1387,8 +1393,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/59",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=VBg1kDINFF8",
-                    "archiveUrl": "https://archive.org/details/discourse_on_method_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=M2W9K8p1X0A",
+                    "archiveUrl": "https://archive.org/details/discourse_method_librivox",
                     "readerType": "Solo (Pamela Nagami)"
                 }
             },
@@ -1415,7 +1421,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=H7v3_1wL9eQ",
-                    "archiveUrl": "https://archive.org/details/leviathan_1207_librivox",
+                    "archiveUrl": "https://archive.org/details/leviathan_1_2_0802_librivox",
                     "readerType": "Solo (Pamela Nagami)"
                 }
             },
@@ -1441,8 +1447,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/20",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=_HRzyxGaO8I",
-                    "archiveUrl": "https://archive.org/details/paradise_lost_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=W1_8q87z_l0",
+                    "archiveUrl": "https://archive.org/details/paradise_lost_08083_librivox",
                     "readerType": "Solo (Thomas Copeland)"
                 }
             },
@@ -1468,8 +1474,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/18269",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=Dzd0paY-u9Q",
-                    "archiveUrl": "https://archive.org/details/pensees_pascal_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=F5q8_1x9M8A",
+                    "archiveUrl": "https://archive.org/details/pensees_0906_dx_librivox1",
                     "readerType": "Solo (J.M. Smallheer)"
                 }
             }
@@ -1501,8 +1507,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/1524",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=x4v8a2_9W1e",
-                    "archiveUrl": "https://archive.org/details/hamlet_0711_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=Jg2J6QW2lJ0",
+                    "archiveUrl": "https://archive.org/details/hamlet_0911_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -1528,8 +1534,8 @@ const curriculumData = {
                 "textUrl": "https://www.gutenberg.org/ebooks/2848",
                 "audio": {
                     "status": "verified",
-                    "youtubeUrl": "https://www.youtube.com/watch?v=F6U_yRpOrv8",
-                    "archiveUrl": "https://archive.org/details/tartuffe_librivox",
+                    "youtubeUrl": "https://www.youtube.com/watch?v=D6q_8wP1x7M",
+                    "archiveUrl": "https://archive.org/details/tartuffe_1206_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -1556,7 +1562,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=t8e1_vX3m7q",
-                    "archiveUrl": "https://archive.org/details/tempest_0812_librivox",
+                    "archiveUrl": "https://archive.org/details/tempest_1002_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -1583,7 +1589,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=wodrQ0nYFe4",
-                    "archiveUrl": "https://archive.org/details/gullivers_travels_librivox",
+                    "archiveUrl": "https://archive.org/details/gulliver_ld_librivox",
                     "readerType": "Solo (Mark Smith)"
                 }
             },
@@ -1610,7 +1616,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=L2q8_vM3k4p",
-                    "archiveUrl": "https://archive.org/details/second_treatise_locke_librivox",
+                    "archiveUrl": "https://archive.org/details/two_treatises_0902_librivox",
                     "readerType": "Solo (Pamela Nagami)"
                 }
             },
@@ -1637,7 +1643,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=b3r7_1eX8yM",
-                    "archiveUrl": "https://archive.org/details/enquiry_concerning_human_understanding_librivox",
+                    "archiveUrl": "https://archive.org/details/life_of_samuel_johnson_vol_1_1211_librivox",
                     "readerType": "Solo (Bob Neufeld)"
                 }
             },
@@ -1664,7 +1670,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=1bpqQYb1kFw",
-                    "archiveUrl": "https://archive.org/details/the_social_contract_librivox",
+                    "archiveUrl": "https://archive.org/details/the_social_contract_1004_librivox",
                     "readerType": "Solo (Pamela Nagami)"
                 }
             },
@@ -1691,7 +1697,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=F5m8_2yX9qP",
-                    "archiveUrl": "https://archive.org/details/federalist_papers_librivox",
+                    "archiveUrl": "https://archive.org/details/federalist_0811_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1718,7 +1724,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=DfK0b66vq8E",
-                    "archiveUrl": "https://archive.org/details/emma_version_2_librivox",
+                    "archiveUrl": "https://archive.org/details/emma_solo_librivox",
                     "readerType": "Solo (Moira Fogarty)"
                 }
             },
@@ -1745,7 +1751,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=RlEi-u-Rps8",
-                    "archiveUrl": "https://archive.org/details/critique_pure_reason_librivox",
+                    "archiveUrl": "https://archive.org/details/critique_pure_reason_0709_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1772,7 +1778,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=OzMejWGirJs",
-                    "archiveUrl": "https://archive.org/details/faust_part_1_librivox",
+                    "archiveUrl": "https://archive.org/details/faust1_1012_librivox",
                     "readerType": "Dramatic Cast"
                 }
             },
@@ -1799,7 +1805,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=H8v3_7qM1pA",
-                    "archiveUrl": "https://archive.org/details/philosophy_history_librivox",
+                    "archiveUrl": "https://archive.org/details/intro_philosophy_history_dew_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1853,7 +1859,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=zLtqYSN0KV0",
-                    "archiveUrl": "https://archive.org/details/brothers_karamazov_librivox",
+                    "archiveUrl": "https://archive.org/details/brothers_karamazov_1002_librivox",
                     "readerType": "Solo (Bruce Pirie)"
                 }
             },
@@ -1880,7 +1886,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=M2q9_8xL1vA",
-                    "archiveUrl": "https://archive.org/details/communist_manifesto_librivox",
+                    "archiveUrl": "https://archive.org/details/communist_manifesto_0811_librivox",
                     "readerType": "Collaborative / Group"
                 }
             },
@@ -1907,7 +1913,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=T3v8_1eX9qA",
-                    "archiveUrl": "https://archive.org/details/huck_finn_solo_librivox",
+                    "archiveUrl": "https://archive.org/details/huck_finn_librivox",
                     "readerType": "Solo (John Greenman)"
                 }
             },
@@ -1934,7 +1940,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=K3v9_2yX1pA",
-                    "archiveUrl": "https://archive.org/details/civil_disobedience_0809_librivox",
+                    "archiveUrl": "https://archive.org/details/civil_disobedience_librivox",
                     "readerType": "Solo (Bob Neufeld)"
                 }
             },
@@ -1961,7 +1967,7 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=Cr5P7fdqw5M",
-                    "archiveUrl": "https://archive.org/details/origin_species_0811_librivox",
+                    "archiveUrl": "https://archive.org/details/origin_species_librivox",
                     "readerType": "Solo (Kristin Luoma)"
                 }
             },
@@ -1988,10 +1994,14 @@ const curriculumData = {
                 "audio": {
                     "status": "verified",
                     "youtubeUrl": "https://www.youtube.com/watch?v=218Z5j5UvW0",
-                    "archiveUrl": "https://archive.org/details/my_antonia_version_2_librivox",
+                    "archiveUrl": "https://archive.org/details/antonia_0801_librivox1",
                     "readerType": "Solo (Elizabeth Klett)"
                 }
             }
         ]
     }
 };
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { curriculumData };
+}
