@@ -1,138 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Great Books Open Audio Directory</title>
-    <meta name="description" content="Curated 4-year classical Great Books sequence with synchronized open-source audiobooks and public domain texts.">
-    
-    <!-- Preconnect & Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Production CSS -->
-    <link rel="stylesheet" href="css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Great Books at Home</title>
+<meta name="description" content="A free four-year Great Books course for homeschool high schoolers: matched texts and recordings, a weekly plan, a discussion guide for every reading, four essays a year with a marking guide, and a printable record.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the course</a>
 
-    <!-- Email Gate / Study Guild Modal Overlay -->
-    <div id="emailGateModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
-        <div class="modal-content">
-            <div class="modal-top-accent"></div>
-            
-            <div class="modal-icon-badge" aria-hidden="true">
-                🏛️
-            </div>
+<header class="top">
+  <nav class="views" id="views" aria-label="Sections"><div class="wrap">
+    <a href="#week">This week</a>
+    <a href="#books">Books</a>
+    <a href="#essays">Essays</a>
+    <a href="#record">Record</a>
+    <a href="#parents">Parents</a>
+  </div></nav>
+  <div class="wrap">
+    <h1>Great Books at Home</h1>
+    <p class="lead">A complete four-year course for high schoolers. Read, listen, talk it over at your own table, and write four essays a year.</p>
+    <nav class="years" id="years" aria-label="School year"></nav>
+  </div>
+  <div class="shelf" id="shelf" role="group" aria-label="This year's books"></div>
+  <div class="plank"></div>
+</header>
 
-            <h2 id="modalTitle" class="modal-title serif-font">Welcome to the Directory</h2>
-            <p id="modalDesc" class="modal-desc">
-                Enter your email below for full access to the curated 4-year Great Books audio and text library.
-            </p>
+<main class="wrap" id="main" tabindex="-1">
+  <section class="view" id="view-week"></section>
 
-            <form id="emailGateForm" class="modal-form">
-                <div class="form-group">
-                    <label for="visitorEmail" class="form-label">Email Address</label>
-                    <input type="email" id="visitorEmail" placeholder="you@example.com" class="form-input" autocomplete="email">
-                    <p id="emailError" class="form-error hidden">Please enter a valid email address (or click 'Preview as Guest').</p>
-                </div>
-
-                <button type="submit" id="submitEmailBtn" class="btn-primary">
-                    <span>Unlock Library Access</span>
-                    <span aria-hidden="true">→</span>
-                </button>
-
-                <button type="button" id="skipGateBtn" class="btn-secondary">
-                    Preview as Guest (Skip for Now)
-                </button>
-            </form>
-
-            <p class="modal-privacy">
-                We respect your privacy. Used solely to deliver study directory updates.
-            </p>
-        </div>
+  <section class="view" id="view-books" hidden>
+    <div class="bar">
+      <div>
+        <h2 id="year-title"></h2>
+        <p id="year-desc"></p>
+      </div>
+      <div class="search">
+        <label for="q">Search all four years</label>
+        <input id="q" type="search" placeholder="Augustine, tragedy, Jowett" autocomplete="off">
+      </div>
     </div>
+    <p id="status" class="status" role="status"></p>
+    <ol class="list" id="list"></ol>
+  </section>
 
-    <!-- Header -->
-    <header class="site-header">
-        <div class="container header-content">
-            <div>
-                <h1 class="header-title">Great Books Audio Directory</h1>
-                <p class="header-sub">Curated canonical sequence with open-source audio and texts</p>
-            </div>
-            <div class="header-badges">
-                <span class="edition-badge">
-                    Public Domain Edition
-                </span>
-                <div id="userAccessBadge" class="user-access-badge hidden">
-                    Access granted: <span id="displayUserEmail" class="user-email-display"></span>
-                    <button id="changeEmailBtn" class="change-email-btn" aria-label="Change email or lock directory">Change</button>
-                </div>
-            </div>
-        </div>
-    </header>
+  <section class="view" id="view-essays" hidden></section>
+  <section class="view" id="view-record" hidden></section>
 
-    <!-- Main Container -->
-    <main class="container main-content">
+  <section class="view prose" id="view-parents" hidden>
+    <h2>You can lead this</h2>
+    <p>You do not need to have read these books before. You need to read this week's pages, ask a real question, and wait for the answer. The table guide for each week gives you the background, an opening question, three places to look, and a question to end on.</p>
 
-        <!-- Controls: Search & Grade Tabs -->
-        <div class="controls-bar">
-            <div class="search-wrapper">
-                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-                <input type="search" id="searchInput" placeholder="Search author, title, translator..." aria-label="Search curriculum by author, title, or translator" class="search-input">
-            </div>
+    <h3>How a week goes</h3>
+    <dl class="days">
+      <div><dt>Four days</dt><dd>Read with the book open and the recording playing, forty-five minutes to an hour at a time. Mark passages in pencil.</dd></div>
+      <div><dt>Each day</dt><dd>Write three things in the notebook: one sentence copied out by hand, one question you cannot answer yet, and one line on what happened or what was argued.</dd></div>
+      <div><dt>The fifth day</dt><dd>Sit down together for an hour and talk, with books and notebooks on the table and phones in another room.</dd></div>
+    </dl>
+    <p>Some weeks are heavy. The plan names the parts to read first, and what to add if there is time. The week only changes when you change it, so stay on a book as long as it deserves.</p>
 
-            <!-- Grade Tabs -->
-            <div class="tabs-container" id="gradeTabs" role="tablist" aria-label="Curriculum Grade Levels">
-                <button type="button" role="tab" data-grade="9" aria-selected="true" aria-controls="bookGrid" class="grade-tab active">
-                    9th: Ancient Greeks
-                </button>
-                <button type="button" role="tab" data-grade="10" aria-selected="false" aria-controls="bookGrid" class="grade-tab">
-                    10th: Rome & Early Church
-                </button>
-                <button type="button" role="tab" data-grade="11" aria-selected="false" aria-controls="bookGrid" class="grade-tab">
-                    11th: Middle Ages & Ren.
-                </button>
-                <button type="button" role="tab" data-grade="12" aria-selected="false" aria-controls="bookGrid" class="grade-tab">
-                    12th: Enlightenment & Moderns
-                </button>
-            </div>
-        </div>
+    <h3>The hour at the table</h3>
+    <ol>
+      <li><b>Begin with the opening question.</b> Ask it once, then be quiet. Count to twenty if you must.</li>
+      <li><b>Ask where.</b> "Where do you see that?" is the most useful thing you can say. Everyone turns to the page.</li>
+      <li><b>Do not teach.</b> If you know the answer, ask a better question. If you do not know, say so.</li>
+      <li><b>Read aloud when talk stalls.</b> Pick a key passage, and have two people read it differently.</li>
+      <li><b>End with the last question, and leave it open.</b> It will come back at dinner on Tuesday.</li>
+    </ol>
+    <p>Four to eight readers make the best conversation. Two is enough. A grandparent, a neighbor or another family on a video call will do more for a discussion than any amount of preparation.</p>
 
-        <!-- Cross-Grade Search Notice -->
-        <div id="crossSearchNotice" class="cross-search-notice hidden" role="status" aria-live="polite">
-            <span id="crossSearchText"></span>
-            <div id="crossSearchChips" class="cross-search-chips"></div>
-        </div>
+    <h3>Start a circle</h3>
+    <p>Copy this, change what you like, and send it to two or three families.</p>
+    <blockquote id="invite">We are reading the Great Books at home this year, about one a week, beginning with the Greeks. We would love company for the conversation. We would meet once a week for an hour, in person or by video, with a new opening question each time. Families take turns leading, and nobody has to be an expert. Everything we use is free. Would you like to try four weeks with us and then decide?</blockquote>
+    <button type="button" class="btn" id="copy-invite">Copy the invitation</button>
 
-        <!-- Grade Summary Banner -->
-        <div id="gradeBanner" class="grade-banner">
-            <h2 id="gradeTitle" class="grade-banner-title"></h2>
-            <p id="gradeDesc" class="grade-banner-desc"></p>
-        </div>
+    <h3>Marking an essay</h3>
+    <p>Read it once without a pencil. Read it again and mark one thing done well and one thing to fix, no more. Then use the five questions on the Essays page. An essay that is not ready goes back to be rewritten, which is ordinary and not a punishment.</p>
+    <p>It is hard to mark your own child. Trade essays with another family in your circle, and mark each other's.</p>
+    <div class="samples" id="samples"></div>
 
-        <!-- Book Cards Grid -->
-        <div id="bookGrid" class="book-grid" role="region" aria-label="Curriculum Book List"></div>
+    <h3>Credit and transcripts</h3>
+    <p>The Record page lists what your student read, how many discussions you held, and the essays with their marks, and it prints. Many families count somewhere between 120 and 180 hours of work as one high school credit. Rules differ by state and by college, so check yours, and enter the credit you decide on.</p>
 
-        <!-- Empty Results Message -->
-        <div id="noResults" class="no-results hidden" role="status">
-            <p class="no-results-text">No readings matched your search query in this grade.</p>
-            <button id="resetSearchBtn" class="reset-search-btn">Clear Search</button>
-        </div>
+    <h3>Four ways to read, depending on what you have</h3>
+    <dl class="days">
+      <div><dt>A modern translation and its audiobook</dt><dd>The easiest to follow. Each reading suggests an edition to buy or borrow.</dd></div>
+      <div><dt>An older translation in print, with the free recording</dt><dd>Look for the translator named beside the work, so the words match.</dd></div>
+      <div><dt>The free text on a screen, with the free recording</dt><dd>Costs nothing. Both links are on every work that has them.</dd></div>
+      <div><dt>Listening or reading alone</dt><dd>For pleasure, for the car, or for a second time through.</dd></div>
+    </dl>
+  </section>
+</main>
 
-    </main>
+<footer>
+  <div class="wrap">
+    <p>Free to use. Recordings are by LibriVox volunteers. Texts come mostly from Project Gutenberg, with a few from the Internet Archive, Wikisource and university sites. The reading order follows the Angelicum Academy Great Books sequence. This site is independent of the Academy.</p>
+    <p>Everything you enter stays in this browser. Nothing is sent to us.</p>
+  </div>
+</footer>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <p>Non-commercial Great Books directory. Public domain audio and texts provided via LibriVox, Internet Archive, and Project Gutenberg.</p>
-        </div>
-    </footer>
+<section id="sheet" class="sheet" aria-hidden="true"></section>
 
-    <!-- Scripts -->
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
+<script src="js/data.js"></script>
+<script src="js/course.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
