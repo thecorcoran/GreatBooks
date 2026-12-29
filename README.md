@@ -1,12 +1,6 @@
-# Great Books Open Audio Directory
+# Great Books at Home
 
-An interactive, curated web directory of the 4-year classical Great Books sequence aligned with the [Angelicum Academy / Great Books Program](https://greatbooksacademy.org/great-books-program/great-books-readings/) curriculum (Grades 9–12 / 8 semesters).
-
----
-
-## Overview
-
-This project provides high school and college students, educators, and independent learners with direct access to canonical texts paired with synchronized open-source audiobooks. Every entry is audited for **1:1 translation parity**—ensuring the text edition matches the exact translation spoken by the narrator.
+A free four-year Great Books course for homeschool high schoolers, following the [Angelicum Academy sequence](https://greatbooksacademy.org/great-books-program/great-books-readings/). Each work is paired with a free text and, where LibriVox has one, a recording of the same translation. The course adds a week-by-week plan, a discussion guide for every reading, four essays a year with a marking guide, and a printable record.
 
 ---
 
@@ -23,7 +17,7 @@ This project provides high school and college students, educators, and independe
   * Roman epic & history (*Virgil's Aeneid*, *Livy*, *Julius Caesar*, *Tacitus*)
   * Stoic philosophy (*Cicero*, *Marcus Aurelius*, *Epictetus*)
   * Patristics & Christian thought (*St. Augustine's Confessions & City of God*, *Boethius*, *Bede*)
-  * Medieval epic (*Dante's Divine Comedy* — trans. Henry Francis Cary)
+  * Medieval epic (*Dante's Divine Comedy* — trans. Longfellow)
 
 * **11th Grade: High Middle Ages to Renaissance & Enlightenment**
   * Medieval literature & scholasticism (*Chaucer's Canterbury Tales*, *Aquinas's Summa Theologiae*)
@@ -40,45 +34,21 @@ This project provides high school and college students, educators, and independe
 
 ---
 
-## Key Features
+## How it works
 
-* **Multi-Source Verified Audio**: Direct links to full audiobooks on YouTube and embedded streaming players on Internet Archive with free `.mp3` and `.m4b` downloads.
-* **Exact Text Parity**: Project Gutenberg and CCEL links mapped to the matching translator.
-* **Global Cross-Grade Search**: Instant, debounced filtering across all 4 grades with one-click grade switching.
-* **Deep Linking & State Sync**: Browser URL query parameters (`?grade=10&q=augustine`) support bookmarking and history navigation.
-* **Production-Grade Styling**: High-performance CSS without runtime script bloat.
-* **Full Accessibility (WCAG 2.1 AA)**: Semantic ARIA tabs, keyboard traps, and screen-reader link descriptions.
-* **Automated Single-File Bundler**: Generate an offline standalone HTML distribution with one command.
+* Plain HTML, CSS and JavaScript. No build step is needed to publish.
+* `js/data.js` holds every reading. A reading has one or more `works`, and each work has its own translator, text link and recording.
+* `js/course.js` holds the weekly assignments, table guides, essay questions and marking guide, keyed by the ids in `data.js`.
+* `?grade=10` opens a year and `?q=augustine` opens a search. `#the-iliad` jumps to a reading.
+* Progress, marks and names are stored in the visitor's own browser, with a backup file they can save. The site collects nothing.
+* Learning Folk's `writing/great-books/build_weeks.py` reads `js/data.js`. The last lines of that file keep the older field names it needs.
 
----
-
-## Developer Workflows
+## Changing a link
 
 ```bash
-# Run automated data integrity and link parity audit
-npm test
-# or: npm run audit
-
-# Compile single-file standalone offline preview
-npm run build
+npm test         # checks the data file is complete
+npm run check    # goes online and prints what every link really points to
+npm run build    # rebuilds the single-file preview
 ```
 
----
-
-## Project Structure
-
-```text
-GreatBooks/
-├── index.html                        # Production HTML layout with accessible ARIA landmarks
-├── css/
-│   └── styles.css                    # Production stylesheet with typography & responsive grid
-├── js/
-│   ├── data.js                       # 4-year curriculum database with verified, distinct URLs
-│   └── app.js                        # State manager, URL router, search index, and UI controller
-├── scripts/
-│   ├── audit-data.js                 # Data integrity and duplicate URL validation test suite
-│   └── build-standalone.js           # Automated compiler generating standalone preview bundle
-├── GreatBooks_Standalone_Preview.html # Single-file bundled preview for offline reading
-├── package.json                      # Build & audit scripts
-└── README.md
-```
+Run `npm run check` and read what it prints. A link that loads can still be the wrong book.
