@@ -36,7 +36,7 @@ A free four-year Great Books course for homeschool high schoolers, following the
 
 ## How it works
 
-* Plain HTML, CSS and JavaScript. No build step is needed to publish.
+* Plain HTML, CSS and JavaScript. Run `npm run build` before you commit, so visitors' browsers fetch the changed files.
 * `js/data.js` holds every reading. A reading has one or more `works`, and each work has its own translator, text link and recording.
 * `js/course.js` holds the weekly assignments, table guides, essay questions and marking guide, keyed by the ids in `data.js`.
 * `?grade=10` opens a year and `?q=augustine` opens a search. `#the-iliad` jumps to a reading.
@@ -48,7 +48,7 @@ A free four-year Great Books course for homeschool high schoolers, following the
 ```bash
 npm test         # checks the data file is complete
 npm run check    # goes online and prints what every link really points to
-npm run build    # rebuilds the single-file preview
+npm run build    # run before every commit: refreshes file versions and the preview
 ```
 
 Run `npm run check` and read what it prints. A link that loads can still be the wrong book.

@@ -26,6 +26,11 @@ for (const [grade, year] of Object.entries(curriculumData)) {
   }
 }
 for (const [g, e] of Object.entries(course.essays)) if (e.list.length !== 4) problems.push(`${g}: needs four essays`);
+const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");
+for (const [, f, v] of fs.readFileSync(path.join(root, "index.html"), "utf8").matchAll(/(?:href|src)="((?:css|js)\/[\w.-]+)(?:\?v=(\w+))?"/g)) {
+  const now = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex").slice(0, 8);
+  if (v !== now) problems.push(`index.html: ${f} has changed since the last build. Run npm run build.`);
+}
 console.log(`${readings} readings, ${works} works, ${recordings} recordings`);
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 console.log("No problems found.");
